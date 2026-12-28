@@ -179,7 +179,7 @@ Nom_Prenom/
 
 ### URL du Dépôt
 ```
-https://github.com/Kell1000/IA_Grps.git
+https://github.com/CMC-CaSa/IA_Grps.git
 ```
 
 ### Instructions Git
@@ -188,7 +188,7 @@ https://github.com/Kell1000/IA_Grps.git
 
 ```bash
 # Cloner le dépôt
-git clone https://github.com/Kell1000/IA_Grps.git
+git clone https://github.com/CMC-CaSa/IA_Grps.git
 
 # Accéder au dossier
 cd IA_Grps
