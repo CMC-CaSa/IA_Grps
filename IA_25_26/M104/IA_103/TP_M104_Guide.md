@@ -179,7 +179,7 @@ Nom_Prenom/
 
 ### URL du Dépôt
 ```
-https://github.com/CMC-CaSa/data-science-labs.git
+https://github.com/CMC-CaSa/data_science_labs.git
 ```
 
 ### Instructions Git
@@ -188,10 +188,10 @@ https://github.com/CMC-CaSa/data-science-labs.git
 
 ```bash
 # Cloner le dépôt
-git clone https://github.com/CMC-CaSa/data-science-labs.git
+git clone https://github.com/CMC-CaSa/data_science_labs.git
 
 # Accéder au dossier
-cd data-science-labs
+cd data_science_labs
 ```
 
 #### Créer Votre Dossier Personnel

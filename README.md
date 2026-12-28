@@ -14,10 +14,10 @@ Guided labs and group projects in NumPy, pandas, descriptive statistics, data an
 
 ## Related repositories
 
-- [big-data-engineering](https://github.com/CMC-CaSa/big-data-engineering): Hadoop, PySpark, Kafka and Flink
-- [llm-engineering-projects](https://github.com/CMC-CaSa/llm-engineering-projects): LoRA fine-tuning, RAG and Langflow
-- [nlp-applications](https://github.com/CMC-CaSa/nlp-applications): chatbots, resume screening and sentiment analysis
-- [mathematics-for-data-science](https://github.com/CMC-CaSa/mathematics-for-data-science): linear algebra, statistics and Python exercises
+- [big_data_engineering](https://github.com/CMC-CaSa/big_data_engineering): Hadoop, PySpark, Kafka and Flink
+- [llm_engineering_projects](https://github.com/CMC-CaSa/llm_engineering_projects): LoRA fine-tuning, RAG and Langflow
+- [nlp_applications](https://github.com/CMC-CaSa/nlp_applications): chatbots, resume screening and sentiment analysis
+- [mathematics_for_data_science](https://github.com/CMC-CaSa/mathematics_for_data_science): linear algebra, statistics and Python exercises
 
 ---
 
