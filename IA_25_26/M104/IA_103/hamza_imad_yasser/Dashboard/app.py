@@ -22,9 +22,10 @@ data = load_data()
 print("\nTypes de colonnes :")
 
 #2 Vérification des valeurs manquantes dans chaque colonne.
-data['canceled_date'] = data['canceled_date'].fillna('Active')
-# 3. Détection des incohérences
-data.drop_duplicates()
+# Une date d'annulation vide veut dire « encore actif » : on la laisse vide, car le churn compte les dates présentes.
+data['statut'] = data['canceled_date'].isna().map({True: 'Active', False: 'Annulé'})
+# 3. Suppression des lignes en double
+data = data.drop_duplicates()
 
 # SIDEBAR
 st.sidebar.title("🔎 Filtres")
