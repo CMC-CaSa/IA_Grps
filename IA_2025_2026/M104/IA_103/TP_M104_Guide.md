@@ -191,7 +191,7 @@ https://github.com/CMC-CaSa/data_science_labs.git
 git clone https://github.com/CMC-CaSa/data_science_labs.git
 
 # Accéder au dossier
-cd data_science_labs
+cd data_science_labs/IA_2025_2026/M104/IA_103
 ```
 
 #### Créer Votre Dossier Personnel

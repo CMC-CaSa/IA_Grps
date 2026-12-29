@@ -2,15 +2,17 @@
 
 Guided labs and group projects in NumPy, pandas, descriptive statistics, data analysis and deep learning with Keras. The work was done by AI trainees at CMC Casablanca-Settat. Course material is in French.
 
+The 2025/2026 work is in [`IA_2025_2026/`](IA_2025_2026/).
+
 ## Contents
 
 | Folder | Content |
 |---|---|
-| [`IA_25_26/M104/`](IA_25_26/M104/) | Statistics and data analysis labs, and group projects |
-| [`IA_25_26/M108/`](IA_25_26/M108/) | Deep learning labs: neural networks, regularisation and CNNs |
-| [`IA_25_26/M108/DL_intel_AutoFormation/`](IA_25_26/M108/DL_intel_AutoFormation/) | Intel deep learning training material, included for self-study |
-| [Subscription dashboard](IA_25_26/M104/IA_103/hamza_imad_yasser/) | Churn analysis with Streamlit |
-| [`Supports_Stagiaires/`](Supports_Stagiaires/) | Explanatory PDF cards and Python exercises (in French) |
+| [`IA_2025_2026/M104/`](IA_2025_2026/M104/) | Statistics and data analysis labs, and group projects |
+| [`IA_2025_2026/M108/`](IA_2025_2026/M108/) | Deep learning labs: neural networks, regularisation and CNNs |
+| [`IA_2025_2026/M108/DL_intel_AutoFormation/`](IA_2025_2026/M108/DL_intel_AutoFormation/) | Intel deep learning training material, included for self-study |
+| [Subscription dashboard](IA_2025_2026/M104/IA_103/hamza_imad_yasser/) | Churn analysis with Streamlit |
+| [`IA_2025_2026/Supports_Stagiaires/`](IA_2025_2026/Supports_Stagiaires/) | Explanatory PDF cards and Python exercises (in French) |
 
 ## Related repositories
 
