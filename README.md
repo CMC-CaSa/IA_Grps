@@ -2,7 +2,7 @@
 
 Guided labs and group projects in NumPy, pandas, descriptive statistics, data analysis and deep learning with Keras. The work was done by AI trainees at CMC Casablanca-Settat. Course material is in French.
 
-The 2025/2026 work is in [`IA_2025_2026/`](IA_2025_2026/).
+The 2025/2026 work is in [`IA_2025_2026/`](IA_2025_2026/). New work for 2026/2027 goes in [`IA_2026_2027/`](IA_2026_2027/).
 
 ## Contents
 
