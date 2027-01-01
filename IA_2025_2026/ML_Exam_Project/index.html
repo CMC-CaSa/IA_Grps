@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projet ML — Pack de révision gamifié</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f6fb;color:#16213a}
+  .wrap{max-width:980px;margin:auto;padding:26px 16px 60px}
+  .hero{background:linear-gradient(120deg,#14224d,#1d3fae 60%,#6d28d9);color:#fff;border-radius:24px;padding:34px 30px}
+  .hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}
+  .hero p{margin:0;color:#c9d6ff;max-width:700px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid #dde4f2;border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(22,33,58,.08);text-decoration:none;color:inherit;display:block}
+  .card:hover{border-color:#2563eb;transform:translateY(-2px)}
+  .card h2{margin:6px 0 6px;font-size:19px}
+  .card p{margin:0;color:#5b6b8c;font-size:14px}
+  .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;color:#fff}
+  .t-game{background:#7c3aed}.t-pdf{background:#dc2626}.t-py{background:#0d9488}.t-src{background:#d97706}
+  ul{margin:8px 0 0;padding-left:18px;color:#5b6b8c;font-size:14px}
+  .star{border:2px solid #f59e0b;background:#fffbeb}
+  footer{margin-top:28px;text-align:center;color:#5b6b8c;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>🎮 Projet ML complet — Pack de révision</h1>
+    <p>Énoncés, corrections PDF, code Python vérifié et révision interactive **gamifiée** (XP, niveaux, badges, missions) au même endroit. Commencez par la mission principale ci-dessous.</p>
+  </header>
+
+  <div class="grid">
+    <a class="card star" href="04_Revision_Interactive/Revision_Gamifiee_FR.html">
+      <span class="tag t-game">⭐ Commencer ici</span>
+      <h2>Révision gamifiée (FR)</h2>
+      <p>20 sections en missions de jeu : matrice de confusion = tableau de score, seuil = curseur attaque/défense, MNIST = entraînement d'avatar… Gagnez des XP, montez de niveau (🌱 → 🏆) et débloquez 12 badges.</p>
+    </a>
+    <a class="card" href="04_Revision_Interactive/ML_Revision_Examen_Interactive_FR.html">
+      <span class="tag t-game">Révision classique</span>
+      <h2>Révision interactive (FR)</h2>
+      <p>La même révision sans le système de jeu : labos, cartes mémoire et quiz.</p>
+    </a>
+    <a class="card" href="04_Revision_Interactive/ML_Exam_Interactive_Revision.html">
+      <span class="tag t-game">English</span>
+      <h2>Interactive revision (EN)</h2>
+      <p>English version of the revision page with simulators, flashcards and quiz.</p>
+    </a>
+    <a class="card" href="02_Corrections_PDF/Correction_Exercices_ML.pdf">
+      <span class="tag t-pdf">PDF · 10 pages</span>
+      <h2>Correction — Exercices</h2>
+      <p>Théorie Q1–Q7, exercices 1–6 (erreurs, échantillonnage, corrélation, prétraitement, matrice), seuils et OvR/OvO, avec calculs détaillés.</p>
+    </a>
+    <a class="card" href="02_Corrections_PDF/Correction_Devoirs_ML.pdf">
+      <span class="tag t-pdf">PDF · 8 pages</span>
+      <h2>Correction — Devoirs MNIST &amp; Titanic</h2>
+      <p>Fonction de décalage, augmentation ×5, pipeline Titanic complète avec code et résultats de validation croisée.</p>
+    </a>
+    <a class="card" href="03_Code_Python/corr_titanic_pipeline.py">
+      <span class="tag t-py">Python vérifié</span>
+      <h2>Code Python des corrections</h2>
+      <p>Trois scripts exécutables :</p>
+      <ul>
+        <li><a href="03_Code_Python/corr_exercices_ml.py">corr_exercices_ml.py</a> — exercices</li>
+        <li><a href="03_Code_Python/corr_mnist_augmentation.py">corr_mnist_augmentation.py</a> — MNIST</li>
+        <li><a href="03_Code_Python/corr_titanic_pipeline.py">corr_titanic_pipeline.py</a> — Titanic</li>
+      </ul>
+    </a>
+    <a class="card" href="01_Source_Documents/Exercices%20et%20Devoir.pdf">
+      <span class="tag t-src">Sources</span>
+      <h2>Documents d'origine</h2>
+      <p>Énoncés (<i>Exercices et Devoir.pdf</i>).</p>
+    </a>
+    <a class="card" href="05_Apprentissage_Modeles/Correction_Apprentissage_Modeles.pdf">
+      <span class="tag t-pdf">Nouveau · Bonus</span>
+      <h2>Apprentissage des modèles — énoncés + correction</h2>
+      <p>5 exercices : choix de solveur, PolynomialFeatures, biais/variance, sigmoïde, softmax/entropie croisée. Énoncés (1 p.), correction détaillée (4 p.) et code vérifié — aussi intégrés à la révision gamifiée (missions 1110 à 10010).</p>
+    </a>
+    <a class="card" href="README.md">
+      <span class="tag t-src">Guide</span>
+      <h2>README — Mode d'emploi</h2>
+      <p>Structure du dossier, règles du jeu (XP, niveaux, badges) et parcours de révision en 3 sessions.</p>
+    </a>
+  </div>
+
+  <footer>Pack ML complet · Bonne chance pour l'examen 🍀</footer>
+</div>
+</body>
+</html>
