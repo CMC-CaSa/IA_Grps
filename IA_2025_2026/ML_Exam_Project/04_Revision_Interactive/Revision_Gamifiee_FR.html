@@ -182,6 +182,22 @@
   @media(max-width:760px){.ctrl-row{grid-template-columns:1fr}}
   .svg-wrap{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:10px}
 
+
+  /* === Phones and tablets: keep every lab inside the screen === */
+  @media(max-width:1000px){
+    .grid2>*,.grid3>*,.ctrl-row>*,.metrics-out>*,.folds>*,.err-col{min-width:0}
+  }
+  @media(max-width:760px){
+    .panel{padding:16px}
+    .metrics-out{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    .metric,.foldbox,.err-sub{overflow-wrap:anywhere}
+    .folds{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .foldbox{padding:10px 4px;font-size:13px}
+    .formula{white-space:normal}
+    .err-bars{gap:6px}
+    table{display:block;overflow-x:auto;font-size:12px}
+    th,td{padding:7px 5px!important}
+  }
 </style>
 </head>
 <body>
