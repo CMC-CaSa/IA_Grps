@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Machine Learning — Révision interactive pour l'examen</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --ink:#16213a; --muted:#5b6b8c; --card:#ffffff;
+    --blue:#2563eb; --violet:#7c3aed; --teal:#0d9488; --amber:#d97706;
+    --red:#dc2626; --green:#16a34a; --line:#dde4f2; --soft:#eef2fb;
+    --radius:18px; --shadow:0 10px 30px rgba(22,33,58,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:var(--blue)}
+  /* ---------- top nav ---------- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:1180px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+  .nav-inner::-webkit-scrollbar{display:none}
+  .nav-inner a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--soft);border:1px solid var(--line);padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600}
+  .nav-inner a:hover{background:var(--blue);color:#fff}
+  .wrap{max-width:1180px;margin:auto;padding:0 16px 70px}
+  /* ---------- hero ---------- */
+  .hero{margin-top:18px;border-radius:26px;padding:38px 34px;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(120deg,#14224d 0%,#1d3fae 55%,#6d28d9 130%)}
+  .hero::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.10)}
+  .hero::before{content:"";position:absolute;right:110px;bottom:-110px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .hero h1{margin:0 0 8px;font-size:clamp(26px,4vw,40px);line-height:1.15;position:relative;z-index:1}
+  .hero p{margin:0;max-width:760px;color:#c9d6ff;position:relative;z-index:1;font-size:16px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
+  .howto{margin-top:16px;background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.45);border-radius:14px;padding:12px 16px;font-size:14px;position:relative;z-index:1}
+  /* ---------- generic sections ---------- */
+  section{scroll-margin-top:76px;margin-top:44px}
+  .sec-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-title h2{margin:0;font-size:clamp(21px,3vw,28px)}
+  .sec-title .fr{color:var(--muted);font-style:italic;font-size:15px}
+  .sec-sub{color:var(--muted);margin:0 0 16px;max-width:820px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;color:#fff;margin-bottom:8px}
+  .t-blue{background:var(--blue)} .t-violet{background:var(--violet)} .t-teal{background:var(--teal)} .t-amber{background:var(--amber)} .t-red{background:var(--red)} .t-green{background:var(--green)}
+  .formula{background:#14224d;color:#dbeafe;border-radius:12px;padding:12px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;overflow-x:auto;white-space:nowrap}
+  .warn{background:#fef3c7;border:1px solid #f59e0b;color:#78350f;border-radius:12px;padding:12px 16px;font-size:14px}
+  .ok{background:#dcfce7;border:1px solid #22c55e;color:#14532d;border-radius:12px;padding:12px 16px;font-size:14px}
+  .trap{background:#fee2e2;border:1px solid #ef4444;color:#7f1d1d;border-radius:12px;padding:12px 16px;font-size:14px}
+  button{font-family:inherit;cursor:pointer}
+  .btn{background:var(--blue);color:#fff;border:none;padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px}
+  .btn:hover{filter:brightness(1.12)}
+  .btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .btn.small{padding:6px 14px;font-size:13px}
+  .btn.active{background:var(--violet);border-color:var(--violet);color:#fff}
+  .seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .seg .btn{background:#fff;color:var(--ink);border:2px solid var(--line)}
+  .seg .btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+  input[type=number]{width:86px;padding:8px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-weight:700;text-align:center}
+  input[type=range]{accent-color:var(--blue);width:100%}
+  select{padding:8px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-weight:600;background:#fff}
+  label{font-weight:600;font-size:14px}
+  /* ---------- flow schema ---------- */
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+  .fstep{flex:1 1 118px;background:linear-gradient(160deg,#eaf1ff,#f5f0ff);border:1.5px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
+  .fstep .n{width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .fstep b{display:block;font-size:14px}
+  .fstep span{font-size:12px;color:var(--muted)}
+  .farrow{display:flex;align-items:center;justify-content:center;width:30px;font-size:20px;color:var(--blue);font-weight:800;flex:0 0 auto}
+  @media(max-width:700px){.farrow{transform:rotate(90deg);width:100%;height:24px}}
+  /* ---------- confusion matrix lab ---------- */
+  .matrix{display:grid;grid-template-columns:96px 1fr 1fr;gap:6px;max-width:520px;margin:auto}
+  .mcell{border-radius:12px;padding:12px;text-align:center}
+  .mhead{background:#14224d;color:#fff;font-weight:700;font-size:13px}
+  .mrow{background:var(--soft);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;border:1px solid var(--line)}
+  .mTP{background:#bbf7d0}.mFP{background:#fde68a}.mFN{background:#fecaca}.mTN{background:#bfdbfe}
+  .mcell .big{font-size:26px;font-weight:800;line-height:1.1}
+  .mcell .lab{font-size:12px;font-weight:700;letter-spacing:.04em}
+  .inputs4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+  @media(max-width:640px){.inputs4{grid-template-columns:repeat(2,1fr)}}
+  .inputs4 .lab2{font-size:12px;font-weight:700;margin-bottom:4px}
+  .metrics-out{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+  @media(max-width:760px){.metrics-out{grid-template-columns:repeat(2,1fr)}}
+  .metric{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .metric .v{font-size:21px;font-weight:800;color:var(--blue)}
+  .metric .k{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .metric .f{font-size:11px;color:var(--muted);font-family:ui-monospace,monospace}
+  /* ---------- bars ---------- */
+  .bar-row{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+  .track{background:var(--soft);border:1px solid var(--line);height:20px;border-radius:999px;overflow:hidden}
+  .fill{height:100%;border-radius:999px;transition:width .45s ease}
+  .bar-row .val{font-weight:800;text-align:right}
+  .err-bars{display:flex;align-items:flex-end;gap:14px;height:200px;border-bottom:2.5px solid var(--line);padding-top:10px}
+  .err-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .err-bar{width:62px;max-width:100%;border-radius:8px 8px 0 0;transition:height .5s ease}
+  .err-lab{font-weight:800;font-size:13px;margin-top:6px}
+  .err-sub{font-size:11px;color:var(--muted);text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{background:#14224d;color:#fff;padding:9px 10px;text-align:left}
+  td{padding:8px 10px;border-bottom:1px solid var(--line)}
+  tr:nth-child(even) td{background:var(--soft)}
+  .num{font-variant-numeric:tabular-nums}
+  .bigstat{font-size:30px;font-weight:800}
+  /* ---------- mnist grid ---------- */
+  .digit-grid{display:grid;grid-template-columns:repeat(7,34px);gap:4px;justify-content:center;margin:14px auto}
+  .px{width:34px;height:34px;border-radius:7px;background:#e2e8f0;border:1px solid #cbd5e1}
+  .px.on{background:#14224d;border-color:#14224d}
+  @media(max-width:420px){.digit-grid{grid-template-columns:repeat(7,26px)}.px{width:26px;height:26px}}
+  /* ---------- folds ---------- */
+  .folds{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+  .foldbox{border-radius:12px;padding:16px 6px;text-align:center;font-weight:800;border:2px solid var(--line);background:#dbeafe;color:#1e3a8a;transition:all .3s}
+  .foldbox.val{background:#fde68a;border-color:var(--amber);color:#78350f}
+  /* ---------- flashcards ---------- */
+  .flash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:1000px){.flash-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.flash-grid{grid-template-columns:1fr}}
+  .flashcard{perspective:800px;height:190px;cursor:pointer}
+  .flash-inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+  .flashcard.flipped .flash-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow)}
+  .face.front{background:linear-gradient(150deg,#1d3fae,#6d28d9);color:#fff}
+  .face.back{background:#fff;border:2px solid var(--teal);transform:rotateY(180deg)}
+  .face .q-k{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
+  .face p{margin:0;font-size:15px}
+  .face .tap{margin-top:10px;font-size:12px;opacity:.7}
+  /* ---------- quiz ---------- */
+  .quiz-prog{height:12px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:14px}
+  .quiz-prog div{height:100%;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width .4s}
+  .opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:13px 16px;margin:8px 0;font-size:15px;font-weight:600}
+  .opt:hover{border-color:var(--blue)}
+  .opt.correct{background:#dcfce7;border-color:var(--green)}
+  .opt.wrong{background:#fee2e2;border-color:var(--red)}
+  .opt:disabled{cursor:default;opacity:.95}
+  .why{display:none;margin-top:12px}
+  /* ---------- misc ---------- */
+  .checklist{list-style:none;padding:0;margin:0}
+  .checklist li{padding:9px 12px 9px 40px;position:relative;background:var(--soft);border:1px solid var(--line);border-radius:10px;margin:8px 0;font-size:14px}
+  .checklist li::before{content:"0";position:absolute;left:14px;font-size:18px;color:var(--blue)}
+  .kbd{font-family:ui-monospace,monospace;background:#14224d;color:#bfdbfe;padding:1px 7px;border-radius:6px;font-size:13px}
+  .small{font-size:13px;color:var(--muted)}
+  .center{text-align:center}
+  .mt{margin-top:14px}.mb{margin-bottom:14px}
+  .ovo-bars .fill{transition:width .4s}
+  footer{margin-top:50px;text-align:center;color:var(--muted);font-size:13px}
+  @media print{nav,.hero .howto,.seg,.btn{display:none!important} body{background:#fff}}
+
+  /* === Gamification === */
+  .hud{margin-top:18px;background:linear-gradient(120deg,#14224d,#1d3fae 60%,#6d28d9);color:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;position:sticky;top:60px;z-index:40}
+  .hud-left{display:flex;gap:14px;align-items:center}
+  .avatar{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:30px;flex:0 0 auto}
+  .hud-title{font-weight:800;font-size:15px}
+  .level-title{font-size:19px;font-weight:800;color:#fde68a}
+  .hud-mid{flex:1 1 300px;min-width:240px}
+  .xpbar{height:14px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+  .xpbar>div{height:100%;width:0;background:linear-gradient(90deg,#fde68a,#f59e0b);transition:width .5s ease}
+  .badges-shelf{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .badgechip{font-size:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:3px 9px;border-radius:999px;opacity:.55}
+  .badgechip.open{opacity:1;background:#fbbf24;color:#78350f;font-weight:800;border-color:#fbbf24}
+  .hud .btn.ghost{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.6)}
+  .hud-help{color:#c9d6ff;font-size:13px;margin:8px 2px 0}
+  .mission{background:#fffbeb;border:2px dashed #f59e0b;border-radius:14px;padding:14px 18px;margin:0 0 16px}
+  .mission b{color:#92400e}
+  .mission p{margin:4px 0 2px;font-size:14px;color:#78350f}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:#14224d;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:all .35s ease;z-index:99;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+
+  /* === Bonus module labs === */
+  .choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:760px){.choice-grid{grid-template-columns:1fr}}
+  .choice-btn{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;text-align:left;font-size:14px}
+  .choice-btn.active{border-color:var(--blue);background:#eff6ff}
+  .choice-btn b{display:block;margin-bottom:4px}
+  .mark-o{color:var(--green);font-weight:800}
+  .mark-x{color:var(--red);font-weight:800}
+  .mono-list{font-family:ui-monospace,Menlo,monospace;background:#14224d;color:#bfdbfe;border-radius:12px;padding:12px 16px;font-size:13.5px;word-break:break-word}
+  .ctrl-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.ctrl-row{grid-template-columns:1fr}}
+  .svg-wrap{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:10px}
+
+</style>
+</head>
+<body>
+
+<nav><div class="nav-inner">
+  <a href="#map">Carte</a><a href="#families">Familles</a><a href="#metrics">Labo métriques</a>
+  <a href="#errors">MAE / RMSE</a><a href="#sampling">Échantillonnage</a><a href="#correlation">Corrélation</a>
+  <a href="#prepro">Prétraitement</a><a href="#threshold">Seuils</a><a href="#ovo">OvR / OvO</a>
+  <a href="#validation">Validation croisée</a><a href="#mnist">MNIST</a><a href="#titanic">Titanic</a>
+  <a href="#flash">Cartes mémoire</a><a href="#quiz">Quiz</a><a href="#formulas">Formules</a><a href="#solvers">Solveurs</a><a href="#poly">Polynômes</a><a href="#biasvar">Biais/Var</a><a href="#logistic">Sigmoïde</a><a href="#softmax">Softmax</a>
+</div></nav>
+
+<div class="wrap">
+
+<div class="hud" id="gameHud" aria-live="polite">
+  <div class="hud-left">
+    <div class="avatar" id="avatarEmoji">0</div>
+    <div>
+      <div class="hud-title">O Ton aventure Machine Learning</div>
+      <div class="level-title" id="levelTitle">Niveau 1 · Débutant ML</div>
+      <div id="xpText" style="font-size:13px;color:#c9d6ff">0 XP</div>
+    </div>
+  </div>
+  <div class="hud-mid">
+    <div class="xpbar"><div id="xpFill"></div></div>
+    <div id="nextLevelText" style="font-size:13px;color:#c9d6ff;margin-top:5px"></div>
+    <div class="badges-shelf" id="badgesShelf"></div>
+  </div>
+  <button class="btn ghost small" id="resetGame" type="button">0 Réinitialiser la partie</button>
+  <p class="hud-help">Chaque labo est une mission : manipule les curseurs, retourne les cartes et termine le quiz pour gagner des XP, monter de niveau et débloquer des badges. Ta progression est sauvegardée dans ce navigateur.</p>
+</div>
+<div class="toast" id="gameToast"></div>
+
+
+<header class="hero">
+  <h1>Machine Learning — Révision interactive pour l'examen<br><span style="font-size:.55em;font-weight:600;color:#c9d6ff">Révision interactive pour l'examen</span></h1>
+  <p>Schémas, résumés et simulateurs interactifs construits à partir de vos exercices et devoirs : fondamentaux, métriques, prétraitement, validation, seuils, OvR/OvO, augmentation MNIST et pipeline Titanic.</p>
+  <div class="badges"><span class="badge">Déplacez les curseurs</span><span class="badge">Retournez les cartes</span><span class="badge">Faites le quiz</span><span class="badge">~30 min pour tout parcourir</span></div>
+  <div class="howto"><b>Comment réviser :</b> ① lisez le schéma → ② jouez avec le simulateur jusqu'à ce que le résultat devienne évident → ③ retournez une carte mémoire → ④ terminez par le quiz. <b>Bonne stratégie, mauvaise stratégie = fuite de données (leakage).</b></div>
+</header>
+
+<!-- ============ MAP ============ -->
+<section id="map">
+  <div class="sec-title"><h2>1 · La grande carte</h2><span class="fr">le schéma complet d'un projet ML</span></div>
+  <p class="sec-sub">Presque toutes les questions d'examen se placent quelque part sur cette chaîne. Si vous savez situer une question sur la carte, vous avez déjà la moitié de la réponse.</p>
+  <div class="panel">
+    <div class="flow">
+      <div class="fstep"><div class="n">1</div><b>Problème</b><span>quoi prédire ?</span></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">2</div><b>Données</b><span>X + étiquettes y ?</span></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">3</div><b>Découpage</b><span>entraînement / validation / test</span></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">4</div><b>Prétraitement</b><span>imputer · échelle · encoder</span></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">5</div><b>Entraîner</b><span>ajuster le modèle</span></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">6</div><b>Valider</b><span>choisir modèle + seuil</span></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">7</div><b>Tester (une fois)</b><span>score final · prédire</span></div>
+    </div>
+    <div class="grid3 mt">
+      <div class="card"><span class="tag t-blue">Train</span><h3>Apprendre</h3><p>Le modèle <i>s'ajuste</i> ici : coefficients, nœuds de l'arbre, imputeurs, scalers, encodeurs. Tout ce qui est appris provient de l'entraînement uniquement.</p></div>
+      <div class="card"><span class="tag t-amber">Validation</span><h3>Décider</h3><p>Comparer les modèles, choisir les hyperparamètres et le seuil de décision. Comme un « examen blanc » avant le vrai.</p></div>
+      <div class="card"><span class="tag t-red">Test</span><h3>Juger — une seule fois</h3><p>Le score final et honnête. Si vous réglez sur le test, votre score devient optimiste… et dénué de sens (fuite de données).</p></div>
+    </div>
+    <div class="trap mt"><b>X La règle d'or (fuite de données) :</b> découpez <b>d'abord</b>, puis ajustez chaque transformation sur l'entraînement uniquement, et appliquez la même transformation à la validation/au test. L'augmentation se fait aussi après le découpage.</div>
+  </div>
+</section>
+
+<!-- ============ FAMILIES ============ -->
+<section id="families">
+  <div class="sec-title"><h2>2 · Les trois familles</h2><span class="fr">supervisé · non supervisé · renforcement</span></div>
+  <p class="sec-sub">Réflexe d'examen : posez trois questions — <b>Ai-je des étiquettes ? La cible est-elle un nombre ou une catégorie ? Y a-t-il une récompense ?</b></p>
+  <div class="grid3">
+    <div class="panel">
+      <span class="tag t-blue">Supervisé</span>
+      <h3 style="margin:4px 0 8px">Entrée + étiquette → apprendre une correspondance</h3>
+      <table>
+        <tr><th>Tâche</th><th>Cible</th><th>Exemple</th></tr>
+        <tr><td><b>Régression</b></td><td>un nombre</td><td>prix, ventes</td></tr>
+        <tr><td><b>Classification</b></td><td>une catégorie</td><td>spam / non-spam, survie ?</td></tr>
+      </table>
+      <p class="small mt">Signe clé : un jeu de données d'<b>exemples avec les réponses connues</b>.</p>
+    </div>
+    <div class="panel">
+      <span class="tag t-violet">Non supervisé</span>
+      <h3 style="margin:4px 0 8px">Entrées uniquement → trouver des structures</h3>
+      <table>
+        <tr><th>Tâche</th><th>Objectif</th></tr>
+        <tr><td><b>Clustering</b></td><td>regrouper des clients/points similaires</td></tr>
+        <tr><td><b>Dim. reduction</b></td><td>PCA : moins de variables</td></tr>
+        <tr><td><b>Anomaly detection</b></td><td>points rares, inhabituels</td></tr>
+        <tr><td><b>Association</b></td><td>règles « pain → beurre »</td></tr>
+      </table>
+      <p class="small mt">Signe clé : <b>pas d'étiquettes</b>, on cherche des motifs.</p>
+    </div>
+    <div class="panel">
+      <span class="tag t-teal">Renforcement</span>
+      <h3 style="margin:4px 0 8px">Agent · actions · récompenses</h3>
+      <p style="color:var(--muted);font-size:14px">Un <b>agent</b> agit dans un <b>environnement</b>, reçoit des <b>récompenses/pénalités</b> et apprend une <b>politique</b> par essais et erreurs.</p>
+      <p class="small mt">Exemple d'examen : un <b>robot qui apprend à marcher sur un terrain inconnu</b> — aucun jeu de données de mouvements corrects, seulement des récompenses en cas de progrès.</p>
+      <div class="ok mt" style="font-size:13px">Deux notions cousines à citer : <b>l'apprentissage en ligne/incrémental</b> (apprendre petit à petit à partir de données qui arrivent) et la <b>similarité k-NN</b> (« prédire comme mes plus proches voisins »).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METRICS ============ -->
+<section id="metrics">
+  <div class="sec-title"><h2>3 · Labo matrice de confusion</h2><span class="fr">matrice de confusion — le cœur de l'examen</span></div>
+  <p class="sec-sub">Déplacez les quatre effectifs (les valeurs par défaut correspondent à votre exercice 5 : TP=80, FP=20, FN=40, TN=860). Lignes = réalité, colonnes = prédiction. Observez chaque métrique réagir instantanément.</p>
+  <div class="panel">
+    <div class="inputs4 mb">
+      <div><div class="lab2" style="color:var(--green)">TP · vrais positifs</div><input type="number" id="inTP" value="80" min="0"></div>
+      <div><div class="lab2" style="color:var(--amber)">FP · faux positifs</div><input type="number" id="inFP" value="20" min="0"></div>
+      <div><div class="lab2" style="color:var(--red)">FN · faux négatifs</div><input type="number" id="inFN" value="40" min="0"></div>
+      <div><div class="lab2" style="color:var(--blue)">TN · vrais négatifs</div><input type="number" id="inTN" value="860" min="0"></div>
+    </div>
+    <div class="matrix">
+      <div class="mcell mhead"></div><div class="mcell mhead">Prédit +</div><div class="mcell mhead">Prédit −</div>
+      <div class="mcell mrow">Réel +</div><div class="mcell mTP"><div class="big" id="cTP">80</div><div class="lab">TP O</div></div><div class="mcell mFN"><div class="big" id="cFN">40</div><div class="lab">FN X manqué</div></div>
+      <div class="mcell mrow">Réel −</div><div class="mcell mFP"><div class="big" id="cFP">20</div><div class="lab">FP X fausse alerte</div></div><div class="mcell mTN"><div class="big" id="cTN">860</div><div class="lab">TN O</div></div>
+    </div>
+    <div class="metrics-out">
+      <div class="metric"><div class="v" id="mAcc">94,0 %</div><div class="k">Exactitude</div><div class="f">(TP+TN)/total</div></div>
+      <div class="metric"><div class="v" id="mPrec">80,0 %</div><div class="k">Précision</div><div class="f">TP/(TP+FP)</div></div>
+      <div class="metric"><div class="v" id="mRec">66,7 %</div><div class="k">Rappel</div><div class="f">TP/(TP+FN)</div></div>
+      <div class="metric"><div class="v" id="mF1">72,7 %</div><div class="k">Score F1</div><div class="f">2·P·R/(P+R)</div></div>
+      <div class="metric"><div class="v" id="mFpr">2,3 %</div><div class="k">FPR</div><div class="f">FP/(FP+TN)</div></div>
+    </div>
+    <div class="seg" style="justify-content:center">
+      <button class="btn ghost small" id="btnBaseline">O Essayez : classifieur toujours négatif</button>
+      <button class="btn ghost small" id="btnResetEx">0 Retour à l'exercice 5</button>
+    </div>
+    <div class="warn" id="baselineMsg" style="display:none"><b>Le paradoxe de l'exactitude :</b> prédire toujours « négatif » donne <b>88,0 %</b> d'exactitude — mais le rappel vaut 0 % et le F1 est indéfini (0/0). Avec des classes déséquilibrées, l'exactitude seule trompe. Vérifiez toujours le rappel et le F1.</div>
+    <div class="grid2 mt">
+      <div class="card"><h3>Précision = « quand je dis +, ai-je raison ? »</h3><p>Dénominateur = positifs prédits. Faible précision ⇒ beaucoup de <b>fausses alertes (FP)</b>.</p></div>
+      <div class="card"><h3>Rappel = « parmi tous les vrais +, combien en ai-je détecté ? »</h3><p>Dénominateur = positifs réels. Faible rappel ⇒ beaucoup de <b>manqués (FN)</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ERRORS ============ -->
+<section id="errors">
+  <div class="sec-title"><h2>4 · Erreurs de régression : MAE vs RMSE</h2><span class="fr">erreurs absolues, quadratiques</span></div>
+  <p class="sec-sub">Votre exercice 1 : erreur signée = <b>prédit − réel</b> (attention : certains manuels utilisent la convention opposée — précisez toujours la vôtre !). Basculez l'affichage pour voir pourquoi RMSE pénalise les grosses erreurs.</p>
+  <div class="panel">
+    <table class="num">
+      <tr><th>Secteur</th><th>Réel (k$)</th><th>Prédit (k$)</th><th>Erreur signée e</th><th>|e|</th><th>e²</th></tr>
+      <tr><td>D1</td><td>200</td><td>180</td><td>−20</td><td>20</td><td>400</td></tr>
+      <tr><td>D2</td><td>150</td><td>170</td><td>+20</td><td>20</td><td>400</td></tr>
+      <tr><td>D3</td><td>300</td><td>310</td><td>+10</td><td>10</td><td>100</td></tr>
+      <tr><td>D4</td><td>250</td><td>200</td><td style="color:var(--red);font-weight:800">−50</td><td>50</td><td style="color:var(--red);font-weight:800">2500</td></tr>
+      <tr><td>D5</td><td>100</td><td>110</td><td>+10</td><td>10</td><td>100</td></tr>
+    </table>
+    <div class="seg" id="errSeg">
+      <button class="btn active" data-mode="abs">| Erreurs absolues |e|</button>
+      <button class="btn" data-mode="sq">■ Erreurs au carré e²</button>
+      <button class="btn" data-mode="signed">Erreurs signées e</button>
+    </div>
+    <div class="err-bars" id="errBars"></div>
+    <div class="grid2 mt">
+      <div class="card center"><div class="k small" style="font-weight:800">MAE — erreur absolue moyenne</div><div class="bigstat" style="color:var(--blue)">22,0 k$</div><p>(20+20+10+50+10)/5 — chaque erreur compte de la même façon.</p></div>
+      <div class="card center"><div class="k small" style="font-weight:800">RMSE — erreur quadratique moyenne</div><div class="bigstat" style="color:var(--violet)">26,46 k$</div><p>√((400+400+100+<b>2500</b>+100)/5). L'erreur de −50 seule représente <b>50 % du total</b> — mettre au carré amplifie les valeurs extrêmes.</p></div>
+    </div>
+    <div class="formula mt">MAE = (1/n)·Σ|eᵢ| &nbsp;&nbsp;·&nbsp;&nbsp; RMSE = √( (1/n)·Σ eᵢ² ) &nbsp;&nbsp;·&nbsp;&nbsp; e = prédit − réel</div>
+    <div class="ok mt"><b>Réponse d'examen :</b> RMSE = MAE ⟺ <b>toutes les erreurs absolues sont égales</b> (mettre au carré ne change alors rien en moyenne).</div>
+  </div>
+</section>
+
+<!-- ============ SAMPLING ============ -->
+<section id="sampling">
+  <div class="sec-title"><h2>5 · Échantillonnage et intervalle de confiance</h2><span class="fr">échantillonnage stratifié, intervalle de confiance</span></div>
+  <p class="sec-sub">Déplacez N et choisissez une catégorie. L'échantillonnage stratifié conserve les proportions de la population dans l'échantillon ; la largeur de l'intervalle se réduit comme 1/√N.</p>
+  <div class="panel">
+    <div class="grid2">
+      <div>
+        <label>Taille de l'échantillon N = <span id="Nval">1000</span> secteurs</label>
+        <input type="range" id="inN" min="100" max="5000" step="50" value="1000">
+        <label class="mt" style="display:block">Catégorie</label>
+        <select id="inCat">
+          <option value="0">Catégorie 1 — 10%</option><option value="1">Catégorie 2 — 30%</option>
+          <option value="2">Catégorie 3 — 35%</option><option value="3">Catégorie 4 — 20%</option>
+          <option value="4" selected>Catégorie 5 — 5%</option>
+        </select>
+        <div class="formula mt">σ(p̂) = √[ p·(1−p) / N ] &nbsp;·&nbsp; IC₉₅% ≈ p ± 1.96·σ(p̂)</div>
+      </div>
+      <div>
+        <table class="num">
+          <tr><th>Catégorie</th><th>Part</th><th>Effectif dans l'échantillon</th></tr>
+          <tr><td>1</td><td>10%</td><td class="strat-count" data-p="0.10">100</td></tr>
+          <tr><td>2</td><td>30%</td><td class="strat-count" data-p="0.30">300</td></tr>
+          <tr><td>3</td><td>35%</td><td class="strat-count" data-p="0.35">350</td></tr>
+          <tr><td>4</td><td>20%</td><td class="strat-count" data-p="0.20">200</td></tr>
+          <tr><td>5</td><td>5%</td><td class="strat-count" data-p="0.05">50</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="metrics-out" style="grid-template-columns:repeat(4,1fr)">
+      <div class="metric"><div class="v" id="sCount">50</div><div class="k">Effectif attendu</div></div>
+      <div class="metric"><div class="v" id="sSigma">0,69 pt</div><div class="k">σ(p̂)</div></div>
+      <div class="metric"><div class="v" id="sCI">3,65 % – 6,35 %</div><div class="k">IC à 95 % (part)</div></div>
+      <div class="metric"><div class="v" id="sCIN">36,5 – 63,5</div><div class="k">IC à 95 % (secteurs)</div></div>
+    </div>
+    <p class="small mt">Pour N=1000, catégorie 5 : p=5 %, σ(p̂)=√(0,05·0,95/1000)≈0,0069 → part entre ≈3,65 % et 6,35 %. Doubler N ne divise <b>pas</b> l'intervalle par deux (effet √) — c'est un piège classique.</p>
+  </div>
+</section>
+
+<!-- ============ CORRELATION ============ -->
+<section id="correlation">
+  <div class="sec-title"><h2>6 · Corrélation de Pearson</h2><span class="fr">corrélation linéaire — et ses pièges</span></div>
+  <p class="sec-sub">Cliquez sur les trois jeux de données. Le coefficient r de Pearson mesure l'association <b>linéaire</b> uniquement (−1 … +1). Les lignes en tirets sont les moyennes x̄ et ȳ.</p>
+  <div class="panel">
+    <div class="seg" id="corrSeg">
+      <button class="btn active" data-set="exercise">Votre exercice 3 (r ≈ 0,775)</button>
+      <button class="btn" data-set="perfect">Droite parfaite (r = 1)</button>
+      <button class="btn" data-set="curve">Forme en U (r ≈ 0)</button>
+    </div>
+    <svg id="corrSvg" viewBox="0 0 560 320" style="width:100%;max-width:640px;display:block;margin:auto" role="img" aria-label="Nuage de points">
+      <rect x="70" y="30" width="450" height="240" fill="#f8fafc" stroke="#dde4f2"/>
+      <line x1="70" y1="270" x2="520" y2="270" stroke="#94a3b8"/><line x1="70" y1="30" x2="70" y2="270" stroke="#94a3b8"/>
+      <line id="meanX" x1="295" y1="30" x2="295" y2="270" stroke="#f59e0b" stroke-dasharray="5 4"/>
+      <line id="meanY" x1="70" y1="110" x2="520" y2="110" stroke="#f59e0b" stroke-dasharray="5 4"/>
+      <line id="trend" x1="115" y1="158" x2="475" y2="62" stroke="#2563eb" stroke-width="2.5"/>
+      <g id="corrPoints"></g>
+      <text x="295" y="300" text-anchor="middle" font-size="13" fill="#5b6b8c">x</text>
+      <text x="40" y="155" text-anchor="middle" font-size="13" fill="#5b6b8c" transform="rotate(-90 40 155)">y</text>
+    </svg>
+    <div class="center"><span class="bigstat" id="corrR" style="color:var(--blue)">r = 0,775</span> <span id="corrMsg" class="small"></span></div>
+    <div class="formula mt">r = Σ(xᵢ−x̄)(yᵢ−ȳ) / √[ Σ(xᵢ−x̄)² · Σ(yᵢ−ȳ)² ] &nbsp;·&nbsp; Exercice 3 : x̄=3, ȳ=4 → r=0,775</div>
+    <div class="trap mt"><b>X Piège d'examen n°1 :</b> r ≈ 0 ne signifie <b>PAS</b> « aucune relation » — une forme en U est une forte relation <i>non linéaire</i> que Pearson ne voit pas. Et corrélation ≠ causalité.</div>
+  </div>
+</section>
+
+<!-- ============ PREPROCESSING ============ -->
+<section id="prepro">
+  <div class="sec-title"><h2>7 · Pipeline de prétraitement</h2><span class="fr">imputation · standardisation · normalisation · one-hot</span></div>
+  <p class="sec-sub">Trois opérations, trois rôles différents. L'ordre dans un pipeline : <b>imputation → encodage/mise à l'échelle → modèle</b>, le tout ajusté sur l'entraînement uniquement.</p>
+  <div class="panel">
+    <div class="grid3">
+      <div class="card">
+        <span class="tag t-teal">Étape 1 · Imputation</span>
+        <h3>Remplacer les valeurs manquantes</h3>
+        <p>Âges observés : [3, 5, ?, 8, 4, ?] — médiane des valeurs observées [3,5,8,4] = <b>4,5</b>.</p>
+        <p class="mt">Colonne complétée : <span class="kbd">3, 5, 4.5, 8, 4.5, 4</span></p>
+        <p class="small mt">Médiane ⇒ robuste aux valeurs extrêmes. Mode (valeur la plus fréquente) ⇒ colonnes catégorielles.</p>
+      </div>
+      <div class="card">
+        <span class="tag t-blue">Étape 2 · Mise à l'échelle</span>
+        <h3>Standardisation vs Min-Max</h3>
+        <table class="num mt">
+          <tr><th>Valeur</th><th>Standardisée (z)</th><th>Min-Max</th></tr>
+          <tr><td>2</td><td>−1,34</td><td>0,00</td></tr>
+          <tr><td>4</td><td>−0,45</td><td>0,33</td></tr>
+          <tr><td>6</td><td>+0,45</td><td>0,67</td></tr>
+          <tr><td>8</td><td>+1,34</td><td>1,00</td></tr>
+        </table>
+        <p class="small mt">z = (x−μ)/σ (moyenne 0, écart-type 1) · min-max = (x−min)/(max−min) ∈ [0,1]. Indispensable pour les modèles à <b>distance/gradient</b> (k-NN, SVM, régression logistique) ; les arbres n'en ont pas besoin.</p>
+      </div>
+      <div class="card">
+        <span class="tag t-violet">Étape 3 · Encodage</span>
+        <h3>Encodage one-hot</h3>
+        <label>Valeurs distinctes de la colonne : <span id="ohVal">5</span></label>
+        <input type="range" id="inOH" min="2" max="10" step="1" value="5">
+        <p>→ crée <b id="ohN">5</b> colonnes binaires : <span id="ohCols" class="kbd"></span></p>
+        <p class="small mt">Parce que <span class="kbd">ocean_proximity</span> possède 5 valeurs distinctes ⇒ 5 colonnes. Utilisez <span class="kbd">handle_unknown="ignore"</span> pour les catégories jamais vues au moment du test.</p>
+      </div>
+    </div>
+    <div class="grid2 mt">
+      <div class="trap"><b>X FAUX (fuite de données) :</b> ajuster le scaler sur <i>toutes</i> les données → puis découper. L'information du test contamine l'entraînement ; votre score devient optimiste.</div>
+      <div class="ok"><b>O JUSTE :</b> découper → <span class="kbd">fit</span> des transformateurs sur l'entraînement → <span class="kbd">transform</span> validation/test avec les mêmes paramètres figés.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THRESHOLD ============ -->
+<section id="threshold">
+  <div class="sec-title"><h2>8 · Seuils : précision vs rappel</h2><span class="fr">le seuil de décision</span></div>
+  <p class="sec-sub">Un classifieur produit un score ; le <b>seuil</b> le transforme en décision. Votre exercice : A (bas), B (moyen), C (haut) — 100 positifs réels dans chaque cas.</p>
+  <div class="panel">
+    <div class="seg" id="thSeg">
+      <button class="btn" data-th="A">A · seuil bas</button>
+      <button class="btn active" data-th="B">B · seuil moyen O meilleur F1</button>
+      <button class="btn" data-th="C">C · seuil haut</button>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="bar-row"><span>Précision</span><div class="track"><div class="fill" id="barP" style="background:var(--blue);width:87.5%"></div></div><span class="val" id="vP">87,5 %</span></div>
+        <div class="bar-row"><span>Rappel</span><div class="track"><div class="fill" id="barR" style="background:var(--teal);width:70%"></div></div><span class="val" id="vR">70,0 %</span></div>
+        <div class="bar-row"><span>Score F1</span><div class="track"><div class="fill" id="barF" style="background:var(--violet);width:77.8%"></div></div><span class="val" id="vF">77,8 %</span></div>
+        <p class="small mt" id="thCounts">TP=70 · FP=10 · FN=30 · TN=70</p>
+      </div>
+      <div class="card">
+        <h3>Lequel choisir ?</h3>
+        <div class="seg" style="margin:6px 0">
+          <button class="btn small ghost scenario-btn" data-go="B">Équilibré → F1 max</button>
+          <button class="btn small ghost scenario-btn" data-go="A">Fraude manquée catastrophique</button>
+          <button class="btn small ghost scenario-btn" data-go="C">Fausses alertes catastrophiques</button>
+        </div>
+        <p id="thAdvice" style="font-size:14px"></p>
+      </div>
+    </div>
+    <div class="formula mt">seuil ↑ &nbsp;⇒&nbsp; moins de + prédits &nbsp;⇒&nbsp; précision ↑ · rappel ↓ (dans cet exercice)</div>
+  </div>
+
+  <div class="panel mt">
+    <h3 style="margin-top:0">Précision ou rappel ? Décidez selon le coût de chaque type d'erreur</h3>
+    <div class="grid2">
+      <div class="card"><span class="tag t-red">Rappel d'abord</span><h3>Dépistage du cancer à grande échelle</h3><p>Un cancer manqué (FN) peut être fatal — attrapez autant de cas réels que possible, même avec des fausses alertes à vérifier ensuite.</p></div>
+      <div class="card"><span class="tag t-blue">Précision d'abord</span><h3>Filtrage de contenus pour enfants</h3><p>Bloquer à tort un contenu innocent / accuser un auteur (FP) coûte très cher — ne signalez que lorsque vous êtes sûr.</p></div>
+      <div class="card"><span class="tag t-blue">Précision d'abord</span><h3>Alertes de fraude bancaire</h3><p>Chaque alerte coûte une revue manuelle coûteuse (FP) — dans l'hypothèse de coût de l'exercice, n'envoyez que les fraudes probables. <i>(Si le coût d'une fraude manquée domine, le choix bascule vers le rappel — précisez toujours votre hypothèse de coût !)</i></p></div>
+      <div class="card"><span class="tag t-red">Rappel d'abord</span><h3>Recherche juridique</h3><p>Les avocats doivent retrouver <i>tous</i> les précédents pertinents (FN = un cas manqué peut faire perdre le procès) — quelques résultats sans rapport sont acceptables.</p></div>
+    </div>
+    <p class="small mt"><b>Astuce :</b> <b>FN</b> coûteux → rappel · <b>FP</b> coûteux → précision · aucun coût dominant → maximiser le <b>F1</b>.</p>
+  </div>
+</section>
+
+<!-- ============ OvR/OvO ============ -->
+<section id="ovo">
+  <div class="sec-title"><h2>9 · One-vs-Rest vs One-vs-One</h2><span class="fr">multi-classes : décomposer le problème</span></div>
+  <p class="sec-sub">Déplacez le nombre de classes. Essayez vos deux valeurs d'examen : 10 chiffres et 26 lettres.</p>
+  <div class="panel ovo-bars">
+    <label>Nombre de classes n = <span id="ovoN">10</span></label>
+    <input type="range" id="inOvo" min="2" max="40" step="1" value="10">
+    <div class="seg">
+      <button class="btn small ghost" onclick="setOvo(10)">10 chiffres</button>
+      <button class="btn small ghost" onclick="setOvo(26)">26 lettres</button>
+    </div>
+    <div class="bar-row"><span>Classifieurs OvR</span><div class="track"><div class="fill" id="barOvr" style="background:var(--teal);width:25%"></div></div><span class="val" id="vOvr">10</span></div>
+    <div class="bar-row"><span>Classifieurs OvO</span><div class="track"><div class="fill" id="barOvo" style="background:var(--violet);width:5.8%"></div></div><span class="val" id="vOvo">45</span></div>
+    <div class="formula mt">OvR = n &nbsp;·&nbsp; OvO = n·(n−1)/2 &nbsp;·&nbsp; n=10 → 10 / 45 &nbsp;·&nbsp; n=26 → 26 / 325</div>
+    <div class="grid2 mt">
+      <div class="card"><h3>OvR — un contre le reste</h3><p>n classifieurs binaires (« classe k » contre « toutes les autres »), combinés par le meilleur score. Chacun est <b>déséquilibré</b> (1 classe contre n−1).</p></div>
+      <div class="card"><h3>OvO — un contre un</h3><p>Un classifieur pour <b>chaque paire</b> de classes, combinés par vote. Chacun ne voit que 2 classes ⇒ des sous-ensembles <b>plus petits et mieux équilibrés</b>.</p></div>
+    </div>
+    <div class="ok mt"><b>Pourquoi OvO est souvent préféré pour les SVM :</b> le coût d'entraînement d'un SVM croît <b>plus vite que linéairement</b> avec le nombre d'exemples — les nombreux petits problèmes d'OvO sont bien moins coûteux que les gros problèmes déséquilibrés d'OvR, et le vote est généralement plus précis.</div>
+  </div>
+</section>
+
+<!-- ============ VALIDATION ============ -->
+<section id="validation">
+  <div class="sec-title"><h2>10 · Validation croisée (5 plis)</h2><span class="fr">validation croisée stratifiée</span></div>
+  <p class="sec-sub">Cliquez sur chaque pli. Chaque partie des données sert une fois de validation ; les scores sont ensuite moyennés. Le prétraitement est réajusté dans chaque pli — aucune fuite.</p>
+  <div class="panel">
+    <div class="seg" id="foldSeg">
+      <button class="btn active" data-fold="0">Pli 1</button><button class="btn" data-fold="1">Pli 2</button>
+      <button class="btn" data-fold="2">Pli 3</button><button class="btn" data-fold="3">Pli 4</button>
+      <button class="btn" data-fold="4">Pli 5</button>
+    </div>
+    <div class="folds" id="foldBoxes">
+      <div class="foldbox">Pli 1</div><div class="foldbox">Pli 2</div><div class="foldbox">Pli 3</div><div class="foldbox">Pli 4</div><div class="foldbox">Pli 5</div>
+    </div>
+    <p class="center" id="foldMsg" style="font-weight:700"></p>
+    <div class="formula center" style="white-space:normal">Score de validation croisée = moyenne des 5 scores de plis &nbsp;·&nbsp; rapportez moyenne ± écart-type (l'étalement indique la fiabilité)</div>
+    <div class="grid3 mt">
+      <div class="card"><span class="tag t-blue">Stratifié</span><h3>Conserver les proportions de classes</h3><p>Chaque pli reproduit le taux global (survie/classes) — indispensable avec des classes déséquilibrées.</p></div>
+      <div class="card"><span class="tag t-teal">Pipeline interne</span><h3>Réajuster à chaque pli</h3><p>Imputation, mise à l'échelle et encodage sont appris sur les 4 plis d'entraînement uniquement, puis appliqués au pli de validation.</p></div>
+      <div class="card"><span class="tag t-violet">Ensuite réentraîner</span><h3>Modèle final sur 100 %</h3><p>Après le choix par validation croisée, réentraînez le gagnant sur toutes les données étiquetées avant de prédire le test.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MNIST ============ -->
+<section id="mnist">
+  <div class="sec-title"><h2>11 · MNIST : augmentation par décalage d'un pixel</h2><span class="fr">décalage d'un pixel, remplissage par zéros</span></div>
+  <p class="sec-sub">Cliquez sur une direction : le chiffre se déplace d'un pixel, les cellules libérées sont remplies par 0 (noir), les pixels qui sortent du cadre sont rognés. L'étiquette ne change jamais.</p>
+  <div class="panel">
+    <div class="digit-grid" id="digitGrid"></div>
+    <p class="center" style="font-weight:800" id="shiftMsg">Image originale</p>
+    <div class="seg" style="justify-content:center" id="shiftSeg">
+      <button class="btn" data-dir="orig">Original</button>
+      <button class="btn" data-dir="gauche">← Gauche</button>
+      <button class="btn" data-dir="droite">Droite →</button>
+      <button class="btn" data-dir="haut">↑ Haut</button>
+      <button class="btn" data-dir="bas">Bas ↓</button>
+    </div>
+    <div class="grid2 mt">
+      <div class="card"><h3>La recette (votre devoir 1)</h3><p>Images 28×28 → aplaties en 784. Le jeu d'entraînement de 60 000 est découpé <b>avant</b> l'augmentation ; le test de 10 000 reste intact. 4 copies décalées + original = <b>×5 → 300 000 images d'entraînement</b>, étiquettes répétées par blocs.</p></div>
+      <div class="card"><h3>Votre résultat validé</h3><p>RandomForest (60 arbres) sur le test officiel : erreurs <b>311 → 201</b>, exactitude <b>96,89 % → 97,99 %</b> (+1,10 pt), 145 erreurs corrigées contre 35 nouvelles. Invariance à la translation apprise grâce à l'augmentation de données.</p></div>
+    </div>
+    <div class="trap mt"><b>X Piège de fuite :</b> augmenter <i>avant</i> le découpage ⇒ des copies décalées du même chiffre se retrouvent dans l'entraînement et le test ⇒ score gonflé. Découpez d'abord, augmentez l'entraînement uniquement.</div>
+  </div>
+</section>
+
+<!-- ============ TITANIC ============ -->
+<section id="titanic">
+  <div class="sec-title"><h2>12 · Pipeline Titanic (votre devoir 2)</h2><span class="fr">le pipeline complet, résumé visuel</span></div>
+  <div class="panel">
+    <div class="flow">
+      <div class="fstep"><div class="n">000</div><b>Charger</b><span>train 891×12<br>test 418×11</span></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">001</div><b>Découpage 80/20</b><span>712 entraînement · 179 validation<br>stratifié</span></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">010</div><b>Prétraiter</b><span>médiane · échelle<br>mode · one-hot</span></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">011</div><b>Comparer (val. croisée)</b><span>majoritaire · RL · FA</span></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">1000</div><b>Réentraîner sur 891</b><span>prédire le test</span></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">101</div><b>Export</b><span>predictions_titanic.csv</span></div>
+    </div>
+    <div class="grid3 mt">
+      <div class="card"><span class="tag t-red">Cible y</span><p><span class="kbd">Survived</span> (1 = survivant)</p></div>
+      <div class="card"><span class="tag t-blue">X numérique</span><p><span class="kbd">Age, Fare, SibSp, Parch</span> → imputation par la médiane + StandardScaler</p></div>
+      <div class="card"><span class="tag t-violet">X catégorielles</span><p><span class="kbd">Pclass, Sex, Embarked</span> → imputation par le mode + OneHotEncoder</p></div>
+      <div class="card"><span class="tag t-amber">Écartées</span><p><span class="kbd">Cabin</span> (687/891 manquantes), <span class="kbd">Name</span>, <span class="kbd">Ticket</span>. <span class="kbd">PassengerId</span> = identifiant de sortie uniquement, jamais une variable.</p></div>
+      <div class="card"><span class="tag t-teal">Val. croisée sur les 712</span>
+        <div class="bar-row" style="grid-template-columns:74px 1fr 56px"><span>Majoritaire</span><div class="track"><div class="fill" style="background:#94a3b8;width:61.7%"></div></div><span class="val">61,7 %</span></div>
+        <div class="bar-row" style="grid-template-columns:74px 1fr 56px"><span>Logistique</span><div class="track"><div class="fill" style="background:var(--blue);width:80.2%"></div></div><span class="val">80,2 %</span></div>
+        <div class="bar-row" style="grid-template-columns:74px 1fr 56px"><span>Forêt aléat.</span><div class="track"><div class="fill" style="background:var(--green);width:82.2%"></div></div><span class="val">82,2 %</span></div>
+      </div>
+      <div class="card"><span class="tag t-green">Validation indépendante</span><p><b>146/179 = 81,56 %</b> d'exactitude · rappel 63,77 % (44/69 survivants retrouvés) · confusion [[102, 8], [25, 44]]. Fichier final : 418 lignes, <b>144 survivants prédits</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section id="flash">
+  <div class="sec-title"><h2>13 · Cartes mémoire</h2><span class="fr">cliquez pour retourner</span></div>
+  <p class="sec-sub">Dites la réponse à voix haute <i>avant</i> de retourner la carte. Si vous hésitez, revenez-y dans 10 minutes — la répétition espacée bat la relecture.</p>
+  <div class="flash-grid" id="flashGrid">
+    <div class="flashcard"><div class="flash-inner"><div class="face front"><div class="q-k">Familles</div><p>Quel type d'apprentissage pour un robot sur un terrain inconnu — et pourquoi ?</p><div class="tap">cliquez pour retourner ↻</div></div><div class="face back"><p><b>Apprentissage par renforcement</b> : pas de jeu de données étiqueté ; l'agent apprend par essais et erreurs à partir des récompenses.</p></div></div></div>
+    <div class="flashcard"><div class="flash-inner"><div class="face front"><div class="q-k">Métriques</div><p>Quand RMSE est-il exactement égal à MAE ?</p><div class="tap">cliquez pour retourner ↻</div></div><div class="face back"><p>Quand <b>toutes les erreurs absolues sont égales</b> — mettre au carré ne change alors rien.</p></div></div></div>
+    <div class="flashcard"><div class="flash-inner"><div class="face front"><div class="q-k">Fuite de données</div><p>Où ajuste-t-on un scaler / un imputer ?</p><div class="tap">cliquez pour retourner ↻</div></div><div class="face back"><p>Sur <b>l'entraînement uniquement</b>. Puis transformer validation/test. Ajuster sur toutes les données = fuite.</p></div></div></div>
+    <div class="flashcard"><div class="flash-inner"><div class="face front"><div class="q-k">Corrélation</div><p>r ≈ 0 ⇒ aucune relation ?</p><div class="tap">cliquez pour retourner ↻</div></div><div class="face back"><p><b>Faux !</b> Pearson ne voit que les tendances linéaires. Une forme en U peut avoir r = 0.</p></div></div></div>
+    <div class="flashcard"><div class="flash-inner"><div class="face front"><div class="q-k">Seuil</div><p>Des cancers manqués seraient catastrophiques. Précision ou rappel ?</p><div class="tap">cliquez pour retourner ↻</div></div><div class="face back"><p><b>Rappel</b> : FN coûteux ⇒ attraper tous les positifs réels, accepter les fausses alertes.</p></div></div></div>
+    <div class="flashcard"><div class="flash-inner"><div class="face front"><div class="q-k">OvR/OvO</div><p>26 lettres : combien de classifieurs OvO ?</p><div class="tap">cliquez pour retourner ↻</div></div><div class="face back"><p>C(26,2) = 26·25/2 = <b>325</b> (contre 26 en OvR).</p></div></div></div>
+    <div class="flashcard"><div class="flash-inner"><div class="face front"><div class="q-k">Échantillonnage</div><p>σ(p̂) pour p=5 %, N=1000 ?</p><div class="tap">cliquez pour retourner ↻</div></div><div class="face back"><p>√(0,05·0,95/1000) ≈ <b>0,0069</b> (0,69 point) → IC₉₅% ≈ 3,65 %–6,35 %.</p></div></div></div>
+    <div class="flashcard"><div class="flash-inner"><div class="face front"><div class="q-k">Rôles</div><p>Entraînement / validation / test — un verbe chacun ?</p><div class="tap">cliquez pour retourner ↻</div></div><div class="face back"><p>Entraînement = <b>apprendre</b> · Validation = <b>décider</b> (modèle, seuil) · Test = <b>juger, une fois</b>.</p></div></div></div>
+
+    <div class="flashcard"><div class="flash-inner"><div class="face front"><div class="q-k">Solveur</div><p>200 000 instances × 150 000 variables : quel solveur, et pourquoi en une phrase ?</p><div class="tap">cliquez pour retourner</div></div><div class="face back"><p><b>Descente par lots (gradient itératif)</b> : p énorme rend X<sup>T</sup>X et l'inversion impossibles ; on n'utilise que des produits matrice-vecteur.</p></div></div></div>
+    <div class="flashcard"><div class="flash-inner"><div class="face front"><div class="q-k">Polynômes</div><p>n = 10, d = 3 : combien de variables sans le biais ?</p><div class="tap">cliquez pour retourner</div></div><div class="face back"><p>C(13,3) − 1 = <b>285</b> (286 avec le biais). Par degrés : 10 + 55 + 220.</p></div></div></div>
+    <div class="flashcard"><div class="flash-inner"><div class="face front"><div class="q-k">Biais/Variance</div><p>Train 1,0 — validation 4,0 : diagnostic et remède principal ?</p><div class="tap">cliquez pour retourner</div></div><div class="face back"><p><b>Surajustement (variance)</b> : plus de données, régularisation Ridge, modèle plus simple.</p></div></div></div>
+    <div class="flashcard"><div class="flash-inner"><div class="face front"><div class="q-k">Sigmoïde</div><p>p̂ = σ(−4 + x) : où est la frontière au seuil 0,5 ?</p><div class="tap">cliquez pour retourner</div></div><div class="face back"><p>σ(t) = 0,5 ⟺ t = 0, donc <b>x = 4</b>. Pour x = 2 : 0,119 ; x = 6 : 0,881.</p></div></div></div>
+    <div class="flashcard"><div class="flash-inner"><div class="face front"><div class="q-k">Softmax</div><p>J'ajoute 10 à tous les scores : que deviennent les probabilités ?</p><div class="tap">cliquez pour retourner</div></div><div class="face back"><p><b>Inchangées</b> : le facteur e<sup>10</sup> est commun au numérateur et au dénominateur, il se simplifie.</p></div></div></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz">
+  <div class="sec-title"><h2>14 · Mini-quiz</h2><span class="fr">15 questions type examen</span></div>
+  <div class="panel">
+    <div class="quiz-prog"><div id="quizBar" style="width:0%"></div></div>
+    <p class="small" id="quizProg">Question 1 / 10 · Score : 0</p>
+    <h3 id="quizQ" style="margin:10px 0 4px"></h3>
+    <div id="quizOpts"></div>
+    <div class="warn why" id="quizWhy"></div>
+    <div class="center mt"><button class="btn" id="quizNext" style="display:none">Suivant →</button></div>
+    <div id="quizEnd" style="display:none" class="center">
+      <div class="bigstat" id="quizScore"></div>
+      <p id="quizMsg"></p>
+      <button class="btn" onclick="startQuiz()">0 Refaire le quiz</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMULAS ============ -->
+<section id="formulas">
+  <div class="sec-title"><h2>15 · Aide-mémoire des formules</h2><span class="fr">à recopier sur votre brouillon</span></div>
+  <div class="panel">
+    <table>
+      <tr><th>Concept</th><th>Formule</th><th>Réflexe d'examen</th></tr>
+      <tr><td>MAE</td><td class="num">(1/n)·Σ|prédit − réel|</td><td>Robuste, même poids pour toutes les erreurs</td></tr>
+      <tr><td>RMSE</td><td class="num">√[(1/n)·Σ(prédit − réel)²]</td><td>Pénalise les grosses erreurs / valeurs extrêmes</td></tr>
+      <tr><td>σ d'une proportion</td><td class="num">√[p(1−p)/N]</td><td>N plus grand ⇒ intervalle plus étroit (√N)</td></tr>
+      <tr><td>IC à 95 %</td><td class="num">p ± 1.96·σ(p̂)</td><td>≈ p ± 2σ en estimation rapide</td></tr>
+      <tr><td>Pearson r</td><td class="num">Σ(x−x̄)(y−ȳ) / √[Σ(x−x̄)²·Σ(y−ȳ)²]</td><td>Linéaire uniquement ! r=0 ⇏ aucune relation</td></tr>
+      <tr><td>Exactitude</td><td class="num">(TP+TN) / total</td><td>Inutile seule si les classes sont déséquilibrées</td></tr>
+      <tr><td>Précision</td><td class="num">TP / (TP+FP)</td><td>« Quand je dis +, j'ai raison »</td></tr>
+      <tr><td>Rappel</td><td class="num">TP / (TP+FN)</td><td>« Je détecte les vrais + »</td></tr>
+      <tr><td>Score F1</td><td class="num">2·P·R / (P+R)</td><td>Moyenne harmonique — pénalise le plus faible de P et R</td></tr>
+      <tr><td>FPR</td><td class="num">FP / (FP+TN)</td><td>Part des négatifs signalés à tort</td></tr>
+      <tr><td>Standardisation</td><td class="num">z = (x − μ) / σ</td><td>Moyenne 0, écart-type 1</td></tr>
+      <tr><td>Min-Max</td><td class="num">(x − min) / (max − min)</td><td>Résultat dans [0, 1]</td></tr>
+      <tr><td>Nombre OvR / OvO</td><td class="num">n &nbsp;/&nbsp; n(n−1)/2</td><td>10 → 10/45 · 26 → 26/325</td></tr>
+      <tr><td>PolynomialFeatures</td><td class="num">C(n+d, d) avec biais · −1 sans biais</td><td>n=10, d=3 → 286 / 285</td></tr>
+      <tr><td>Sigmoïde</td><td class="num">σ(t) = 1/(1+e^-t) · σ(t)=0,5 ⟺ t=0</td><td>σ(−4+x) : frontière en x = 4</td></tr>
+      <tr><td>Softmax</td><td class="num">p_i = e^s_i / Σ_j e^s_j</td><td>Invariante si +constante partout</td></tr>
+      <tr><td>Entropie croisée</td><td class="num">L = −ln(p_vraie classe)</td><td>Petite si p_vraie proche de 1</td></tr>
+    </table>
+    <h3 style="margin:22px 0 6px">Checklist du jour d'examen</h3>
+    <ul class="checklist">
+      <li>Précisez votre convention : erreur = prédit − réel (ou l'inverse) — et soyez cohérent.</li>
+      <li>Découpez AVANT le prétraitement/l'augmentation ; ajustez les transformateurs sur l'entraînement uniquement.</li>
+      <li>Stratifiez quand les classes sont déséquilibrées ; rapportez toujours une référence (majoritaire / toujours négatif).</li>
+      <li>L'exactitude seule est suspecte → donnez aussi précision, rappel et F1.</li>
+      <li>Choisissez le seuil selon le <b>coût</b> des FP vs FN — et dites lequel domine.</li>
+      <li>r ≈ 0 ⇒ « pas de relation <i>linéaire</i> », jamais « aucune relation ». Corrélation ≠ causalité.</li>
+      <li>RMSE = MAE seulement si toutes les |erreurs| sont égales. Au carré ⇒ les valeurs extrêmes dominent.</li>
+      <li>Après le choix par validation croisée, réentraînez sur 100 % des données étiquetées, puis prédisez.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ============ BONUS : APPRENTISSAGE DES MODÈLES ============ -->
+<section id="solvers">
+  <div class="sec-title"><h2>16 · Bonus 1 — Choisir le moteur d'entraînement</h2><span class="fr">Exercice 1 — SVD, descente par lots, SGD/mini-lots</span></div>
+  <p class="sec-sub">Clique sur chaque situation : <span class="mark-o">O</span> = le bon choix, <span class="mark-x">X</span> = les mauvais choix. La justification tient en une phrase, comme à l'examen.</p>
+  <div class="panel">
+    <div class="choice-grid">
+      <button class="choice-btn solver-btn active" data-case="1"><b>Cas 1 — 500 × 10</b><span class="small">Petit jeu de données, tient en mémoire</span></button>
+      <button class="choice-btn solver-btn" data-case="2"><b>Cas 2 — 100 millions × 20</b><span class="small">Ne tient pas en mémoire</span></button>
+      <button class="choice-btn solver-btn" data-case="3"><b>Cas 3 — 200 000 × 150 000</b><span class="small">Énorme tableau de variables</span></button>
+    </div>
+    <div class="card mt">
+      <h3 id="solverTitle"></h3>
+      <p id="solverVerdict" style="font-weight:800"></p>
+      <p id="solverWhy" style="color:var(--muted)"></p>
+      <p class="small" id="solverStats"></p>
+    </div>
+    <div class="trap mt"><b>X Piège du cas 3 :</b> avec p = 150 000 variables, la matrice X<sup>T</sup>X ferait 150 000 × 150 000 (180 Go) et l'inversion coûterait de l'ordre de p<sup>3</sup> opérations. Le gradient itératif n'a besoin que de produits matrice × vecteur, sans aucune inversion.</div>
+  </div>
+</section>
+
+<section id="poly">
+  <div class="sec-title"><h2>17 · Bonus 2 — PolynomialFeatures</h2><span class="fr">Exercice 2 — compter les monômes</span></div>
+  <p class="sec-sub">Déplace n et le degré d : le nombre de monômes de degré exactement k en n variables vaut C(n+k−1, k). Le biais ajoute simplement le terme constant 1.</p>
+  <div class="panel">
+    <div class="ctrl-row">
+      <div>
+        <label>Nombre de variables n = <span id="polyNV">2</span></label>
+        <input type="range" id="polyN" min="1" max="12" step="1" value="2">
+        <label class="mt" style="display:block">Degré d = <span id="polyDV">3</span></label>
+        <input type="range" id="polyD" min="1" max="4" step="1" value="3">
+        <label class="mt" style="display:block"><input type="checkbox" id="polyBias"> include_bias = True (inclure le terme constant)</label>
+        <div class="formula mt">avec biais : C(n+d, d) &nbsp;·&nbsp; sans biais : C(n+d, d) − 1</div>
+        <div class="metrics-out" style="grid-template-columns:repeat(3,1fr)">
+          <div class="metric"><div class="v" id="polyCount">9</div><div class="k">Variables créées</div></div>
+          <div class="metric"><div class="v" id="polyWith">10</div><div class="k">Avec biais</div></div>
+          <div class="metric"><div class="v" id="polyWithout">9</div><div class="k">Sans biais</div></div>
+        </div>
+      </div>
+      <div>
+        <div id="polyBars"></div>
+        <div class="mono-list mt" id="polyList"></div>
+      </div>
+    </div>
+    <div class="grid3 mt">
+      <div class="card"><span class="tag t-red">Risque 1</span><h3>Surajustement</h3><p>Un degré élevé épouse le bruit de l'entraînement et généralise mal.</p></div>
+      <div class="card"><span class="tag t-amber">Risque 2</span><h3>Explosion combinatoire</h3><p>10 variables au degré 3 donnent déjà 285 features ; le coût mémoire et calcul explose.</p></div>
+      <div class="card"><span class="tag t-teal">Parade</span><h3>Contrôler</h3><p>Degré choisi par validation croisée, Ridge/Lasso, plus de données, sélection de features, standardisation des polynômes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="biasvar">
+  <div class="sec-title"><h2>18 · Bonus 3 — Sous-ajustement ou surajustement ?</h2><span class="fr">Exercice 3 — lire le diagnostic</span></div>
+  <p class="sec-sub">Deux modèles, deux maladies opposées. Clique sur A ou B : la courbe qui monte en erreur de validation raconte toute l'histoire.</p>
+  <div class="panel">
+    <div class="seg" id="bvSeg">
+      <button class="btn active" data-model="A">Modèle A — train 5,0 / val 5,2</button>
+      <button class="btn" data-model="B">Modèle B — train 1,0 / val 4,0</button>
+    </div>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 560 300" style="width:100%;max-width:640px;display:block;margin:auto" role="img" aria-label="Courbes d'apprentissage">
+        <rect x="70" y="30" width="450" height="220" fill="#ffffff" stroke="#dde4f2"/>
+        <line x1="70" y1="140" x2="520" y2="140" stroke="#e2e8f0"/>
+        <line x1="70" y1="195" x2="520" y2="195" stroke="#e2e8f0"/>
+        <line x1="70" y1="250" x2="520" y2="250" stroke="#94a3b8"/>
+        <line x1="70" y1="30" x2="70" y2="250" stroke="#94a3b8"/>
+        <text x="58" y="44" text-anchor="end" font-size="12" fill="#5b6b8c">10</text>
+        <text x="58" y="144" text-anchor="end" font-size="12" fill="#5b6b8c">5</text>
+        <text x="58" y="254" text-anchor="end" font-size="12" fill="#5b6b8c">0</text>
+        <text x="295" y="285" text-anchor="middle" font-size="13" fill="#5b6b8c">Taille du jeu d'entraînement →</text>
+        <text x="30" y="140" text-anchor="middle" font-size="13" fill="#5b6b8c" transform="rotate(-90 30 140)">RMSE</text>
+        <g id="curveA">
+          <polyline points="70,52 180,107 300,129 420,138 520,140" fill="none" stroke="#2563eb" stroke-width="3"/>
+          <polyline points="70,41 180,85 300,114 420,129 520,136" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="7 4"/>
+        </g>
+        <g id="curveB" style="display:none">
+          <polyline points="70,52 180,162 300,206 420,221 520,228" fill="none" stroke="#2563eb" stroke-width="3"/>
+          <polyline points="70,41 180,96 300,129 420,149 520,162" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="7 4"/>
+        </g>
+        <circle cx="470" cy="42" r="5" fill="#2563eb"/><text x="482" y="46" font-size="13" fill="#16213a">Entraînement</text>
+        <circle cx="470" cy="64" r="5" fill="#d97706"/><text x="482" y="68" font-size="13" fill="#16213a">Validation</text>
+      </svg>
+    </div>
+    <div class="grid2 mt">
+      <div class="card"><h3 id="bvDiagTitle">Diagnostic</h3><p id="bvDiag"></p></div>
+      <div class="card"><h3>Solutions</h3><ul id="bvSol" style="margin:4px 0 0;padding-left:18px;color:#5b6b8c;font-size:14px"></ul></div>
+    </div>
+    <div class="warn mt"><b>Plus de données pour A ?</b> Non, pas principalement : A souffre de biais (modèle trop simple). Plus de données aide surtout B, qui souffre de variance.</div>
+  </div>
+</section>
+
+<section id="logistic">
+  <div class="sec-title"><h2>19 · Bonus 4 — Sigmoïde et frontière de décision</h2><span class="fr">Exercice 4 — p̂ = σ(−4 + x)</span></div>
+  <p class="sec-sub">La sigmoïde transforme un score t en probabilité entre 0 et 1. Le seuil 0,5 correspond exactement à t = 0 — ici, donc à x = 4. Déplace x pour traverser la frontière.</p>
+  <div class="panel">
+    <div class="ctrl-row">
+      <div>
+        <div class="formula">σ(t) = 1 / (1 + e<sup>−t</sup>) &nbsp;·&nbsp; p̂ = σ(−4 + x)</div>
+        <label class="mt" style="display:block">x = <span id="logXV">2,0</span></label>
+        <input type="range" id="logX" min="-2" max="10" step="0.1" value="2">
+        <div class="seg">
+          <button class="btn small ghost log-preset" data-x="2">x = 2</button>
+          <button class="btn small ghost log-preset" data-x="4">x = 4</button>
+          <button class="btn small ghost log-preset" data-x="6">x = 6</button>
+        </div>
+        <div class="metrics-out" style="grid-template-columns:repeat(3,1fr)">
+          <div class="metric"><div class="v" id="logT">−2,0</div><div class="k">t = −4 + x</div></div>
+          <div class="metric"><div class="v" id="logP">0,119</div><div class="k">p̂</div></div>
+          <div class="metric"><div class="v" id="logClass" style="font-size:15px">X Classe −</div><div class="k">Décision (seuil 0,5)</div></div>
+        </div>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 560 300" style="width:100%;display:block" role="img" aria-label="Courbe sigmoïde décalée">
+          <rect x="70" y="30" width="450" height="240" fill="#ffffff" stroke="#dde4f2"/>
+          <line x1="70" y1="150" x2="520" y2="150" stroke="#94a3b8" stroke-dasharray="5 4"/>
+          <line id="sigBoundary" x1="295" y1="30" x2="295" y2="270" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <path id="sigPath" fill="none" stroke="#2563eb" stroke-width="3"/>
+          <circle id="sigDot" r="8" fill="#2563eb" stroke="#ffffff" stroke-width="2.5"/>
+          <line x1="70" y1="270" x2="520" y2="270" stroke="#94a3b8"/>
+          <line x1="70" y1="30" x2="70" y2="270" stroke="#94a3b8"/>
+          <text x="295" y="292" text-anchor="middle" font-size="13" fill="#16a34a" font-weight="bold">x = 4 (p̂ = 0,5)</text>
+          <text x="76" y="48" font-size="12" fill="#5b6b8c">p̂ = 1</text>
+          <text x="76" y="266" font-size="12" fill="#5b6b8c">p̂ = 0</text>
+          <text x="295" y="292"></text>
+          <text x="512" y="292" text-anchor="end" font-size="12" fill="#5b6b8c">x</text>
+        </svg>
+      </div>
+    </div>
+    <p class="small mt">Repère d'examen : σ(t) = 0,5 ⟺ e<sup>−t</sup> = 1 ⟺ t = 0. La constante −4 décale toute la frontière : sans elle, le seuil serait en x = 0.</p>
+  </div>
+</section>
+
+<section id="softmax">
+  <div class="sec-title"><h2>20 · Bonus 5 — Softmax et entropie croisée</h2><span class="fr">Exercice 5 — les parts du podium</span></div>
+  <p class="sec-sub">Les scores deviennent des probabilités qui somment à 1. L'entropie croisée ne regarde que la part de la vraie classe : petite part = grande pénalité.</p>
+  <div class="panel">
+    <div class="ctrl-row">
+      <div>
+        <label>Score s<sub>1</sub> = <span id="sm1V">2,0</span></label>
+        <input type="range" id="sm1" min="-2" max="6" step="0.1" value="2">
+        <label class="mt" style="display:block">Score s<sub>2</sub> = <span id="sm2V">1,0</span></label>
+        <input type="range" id="sm2" min="-2" max="6" step="0.1" value="1">
+        <label class="mt" style="display:block">Score s<sub>3</sub> = <span id="sm3V">0,1</span></label>
+        <input type="range" id="sm3" min="-2" max="6" step="0.1" value="0.1">
+        <div class="seg"><button class="btn small ghost" id="smShiftBtn" type="button">Translation +10 : OFF</button></div>
+        <p class="small" id="smShiftMsg">Ajouter la même constante à tous les scores ne change aucune probabilité : le facteur e<sup>10</sup> se simplifie entre numérateur et dénominateur.</p>
+        <div class="formula mt">p<sub>i</sub> = e<sup>s<sub>i</sub></sup> / Σ<sub>j</sub> e<sup>s<sub>j</sub></sup> &nbsp;·&nbsp; L = −ln(p<sub>vraie classe</sub>)</div>
+      </div>
+      <div>
+        <div class="bar-row"><span>Classe 1</span><div class="track"><div class="fill" id="smBar0" style="background:var(--blue);width:66%"></div></div><span class="val" id="smP0">0,659</span></div>
+        <div class="bar-row"><span>Classe 2</span><div class="track"><div class="fill" id="smBar1" style="background:var(--teal);width:24%"></div></div><span class="val" id="smP1">0,242</span></div>
+        <div class="bar-row"><span>Classe 3</span><div class="track"><div class="fill" id="smBar2" style="background:var(--violet);width:10%"></div></div><span class="val" id="smP2">0,099</span></div>
+        <div class="seg" id="smTrueSeg">
+          <button class="btn small active" data-c="0">Vraie classe = 1</button>
+          <button class="btn small" data-c="1">Vraie classe = 2</button>
+          <button class="btn small" data-c="2">Vraie classe = 3</button>
+        </div>
+        <div class="metrics-out" style="grid-template-columns:repeat(2,1fr)">
+          <div class="metric"><div class="v" id="smPTrue">0,659</div><div class="k">p̂ de la vraie classe</div></div>
+          <div class="metric"><div class="v" id="smCE">0,417</div><div class="k">Entropie croisée (nats)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Construit à partir de vos exercices et devoirs de ML (résultats Titanic revérifiés par exécution) · Bonne chance pour l'examen — dites-moi quel chapitre approfondir : je vous préparerai une série d'exercices ciblés avec corrigés.</footer>
+</div>
+
+<script>
+/* ============ helpers ============ */
+const $ = id => document.getElementById(id);
+const pct = (x, d=1) => (x===null || isNaN(x)) ? "—" : (100*x).toFixed(d).replace(".", ",") + " %";
+const safeDiv = (a,b) => b===0 ? NaN : a/b;
+const frNum = v => String(v).replace(".", ",");
+
+/* ============ 3. Confusion lab ============ */
+function updateConfusion(){
+  const tp=+$("inTP").value||0, fp=+$("inFP").value||0, fn=+$("inFN").value||0, tn=+$("inTN").value||0;
+  $("cTP").textContent=tp; $("cFP").textContent=fp; $("cFN").textContent=fn; $("cTN").textContent=tn;
+  const total=tp+fp+fn+tn;
+  const acc=safeDiv(tp+tn,total), prec=safeDiv(tp,tp+fp), rec=safeDiv(tp,tp+fn);
+  const f1=(isNaN(prec)||isNaN(rec)||(prec+rec)===0)?NaN:2*prec*rec/(prec+rec);
+  const fpr=safeDiv(fp,fp+tn);
+  $("mAcc").textContent=pct(acc); $("mPrec").textContent=pct(prec);
+  $("mRec").textContent=pct(rec); $("mF1").textContent=pct(f1); $("mFpr").textContent=pct(fpr);
+}
+["inTP","inFP","inFN","inTN"].forEach(id=>$(id).addEventListener("input",updateConfusion));
+$("btnBaseline").addEventListener("click",()=>{
+  const tp=+$("inTP").value||0, fp=+$("inFP").value||0, fn=+$("inFN").value||0, tn=+$("inTN").value||0;
+  $("inTP").value=0; $("inFP").value=0; $("inFN").value=tp+fn; $("inTN").value=tn+fp;
+  updateConfusion(); $("baselineMsg").style.display="block";
+});
+$("btnResetEx").addEventListener("click",()=>{
+  $("inTP").value=80; $("inFP").value=20; $("inFN").value=40; $("inTN").value=860;
+  updateConfusion(); $("baselineMsg").style.display="none";
+});
+updateConfusion();
+
+/* ============ 4. MAE/RMSE bars ============ */
+const errSigned=[-20,20,10,-50,10];
+function renderErr(mode){
+  const vals = mode==="sq" ? errSigned.map(e=>e*e) : errSigned.map(Math.abs);
+  const max = mode==="sq" ? 2500 : 50;
+  const names=["D1","D2","D3","D4 O extrême","D5"];
+  $("errBars").innerHTML = errSigned.map((e,i)=>{
+    const h = Math.max(3, 100*vals[i]/max);
+    const col = mode==="signed" ? (e<0?"var(--red)":"var(--green)") : (i===3?"var(--red)":"var(--blue)");
+    const lab = mode==="sq" ? (e*e) : (mode==="signed" ? (e>0?"+"+e:""+e) : Math.abs(e));
+    return `<div class="err-col"><div class="err-bar" style="height:${h}%;background:${col}"></div><div class="err-lab">${lab}</div><div class="err-sub">${names[i]}</div></div>`;
+  }).join("");
+}
+document.querySelectorAll("#errSeg .btn").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#errSeg .btn").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); renderErr(b.dataset.mode);
+}));
+renderErr("abs");
+
+/* ============ 5. Sampling ============ */
+function updateSampling(){
+  const N=+$("inN").value, idx=+$("inCat").value;
+  const props=[0.10,0.30,0.35,0.20,0.05];
+  $("Nval").textContent=N;
+  document.querySelectorAll(".strat-count").forEach((el,i)=>{ el.textContent=Math.round(N*props[i]); });
+  const p=props[idx], sigma=Math.sqrt(p*(1-p)/N);
+  const lo=Math.max(0,p-1.96*sigma), hi=Math.min(1,p+1.96*sigma);
+  $("sCount").textContent=Math.round(N*p);
+  $("sSigma").textContent=frNum((100*sigma).toFixed(2))+" pt";
+  $("sCI").textContent=frNum((100*lo).toFixed(2))+" % – "+frNum((100*hi).toFixed(2))+" %";
+  $("sCIN").textContent=frNum((N*lo).toFixed(1))+" – "+frNum((N*hi).toFixed(1));
+}
+$("inN").addEventListener("input",updateSampling);
+$("inCat").addEventListener("change",updateSampling);
+updateSampling();
+
+/* ============ 6. Correlation ============ */
+const corrSets={
+  exercise:{pts:[[1,2],[2,4],[3,5],[4,4],[5,5]], r:"r = 0,775", msg:"x̄=3, ȳ=4 — tendance linéaire positive et assez forte (votre exercice 3).", line:[[1,2.8],[5,5.2]], means:true},
+  perfect:{pts:[[1,1.5],[2,2.5],[3,3.5],[4,4.5],[5,5.5]], r:"r = 1,000", msg:"Tous les points sont alignés : relation linéaire positive parfaite.", line:[[1,1.5],[5,5.5]], means:false},
+  curve:{pts:[[1,5.5],[2,2.5],[3,1.5],[4,2.5],[5,5.5]], r:"r ≈ 0", msg:"Forte relation en U… mais Pearson ne voit rien. r≈0 ⇏ indépendance !", line:null, means:false}
+};
+const px = x => 70 + (x-0.5)/5*450;
+const py = y => 270 - y/6*240;
+function renderCorr(key){
+  const d=corrSets[key];
+  $("corrPoints").innerHTML=d.pts.map(p=>`<circle cx="${px(p[0])}" cy="${py(p[1])}" r="9" fill="#2563eb" stroke="#fff" stroke-width="2.5"/>`).join("");
+  const tr=$("trend");
+  if(d.line){ tr.setAttribute("x1",px(d.line[0][0])); tr.setAttribute("y1",py(d.line[0][1])); tr.setAttribute("x2",px(d.line[1][0])); tr.setAttribute("y2",py(d.line[1][1])); tr.style.display=""; }
+  else tr.style.display="none";
+  $("meanX").style.display=d.means?"":"none"; $("meanY").style.display=d.means?"":"none";
+  $("corrR").textContent=d.r; $("corrMsg").textContent="— "+d.msg;
+}
+document.querySelectorAll("#corrSeg .btn").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#corrSeg .btn").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); renderCorr(b.dataset.set);
+}));
+renderCorr("exercise");
+
+/* ============ 7. One-hot ============ */
+function updateOH(){
+  const k=+$("inOH").value;
+  $("ohVal").textContent=k; $("ohN").textContent=k;
+  $("ohCols").textContent=Array.from({length:k},(_,i)=>"val_"+(i+1)).join(" · ");
+}
+$("inOH").addEventListener("input",updateOH); updateOH();
+
+/* ============ 8. Thresholds ============ */
+const thresholds={
+  A:{tp:90,fp:60,fn:10,tn:20, msg:"<b>A — rappel d'abord.</b> Attrape 90 % des positifs, mais 60 fausses alertes. Choisissez quand un positif manqué (fraude, maladie) coûte bien plus cher qu'une fausse alerte."},
+  B:{tp:70,fp:10,fn:30,tn:70, msg:"<b>B — équilibré.</b> Meilleur F1 (77,8 %). Choisissez quand les coûts des FP et des FN sont comparables et que vous visez le meilleur compromis global."},
+  C:{tp:40,fp:2,fn:60,tn:78, msg:"<b>C — précision d'abord.</b> Presque chaque alerte est réelle (95,2 %), mais 60 % des positifs sont manqués. Choisissez quand une fausse alerte coûte très cher (bloquer un contenu innocent)."}
+};
+function setThreshold(k){
+  const t=thresholds[k];
+  const prec=t.tp/(t.tp+t.fp), rec=t.tp/(t.tp+t.fn), f1=2*prec*rec/(prec+rec);
+  $("barP").style.width=(100*prec)+"%"; $("vP").textContent=pct(prec);
+  $("barR").style.width=(100*rec)+"%"; $("vR").textContent=pct(rec);
+  $("barF").style.width=(100*f1)+"%"; $("vF").textContent=pct(f1);
+  $("thCounts").textContent=`TP=${t.tp} · FP=${t.fp} · FN=${t.fn} · TN=${t.tn}`;
+  $("thAdvice").innerHTML=t.msg;
+  document.querySelectorAll("#thSeg .btn").forEach(x=>x.classList.toggle("active",x.dataset.th===k));
+}
+document.querySelectorAll("#thSeg .btn").forEach(b=>b.addEventListener("click",()=>setThreshold(b.dataset.th)));
+document.querySelectorAll(".scenario-btn").forEach(b=>b.addEventListener("click",()=>setThreshold(b.dataset.go)));
+setThreshold("B");
+
+/* ============ 9. OvR / OvO ============ */
+function setOvo(n){
+  n=Math.max(2,Math.min(40,n));
+  $("inOvo").value=n; $("ovoN").textContent=n;
+  const ovr=n, ovo=n*(n-1)/2;
+  $("vOvr").textContent=ovr; $("vOvo").textContent=ovo;
+  $("barOvr").style.width=Math.max(2,100*ovr/40)+"%";
+  $("barOvo").style.width=Math.max(2,100*ovo/780)+"%";
+}
+$("inOvo").addEventListener("input",e=>setOvo(+e.target.value));
+setOvo(10);
+
+/* ============ 10. Folds ============ */
+function setFold(k){
+  document.querySelectorAll("#foldBoxes .foldbox").forEach((el,i)=>{
+    el.classList.toggle("val",i===k);
+    el.textContent="Pli "+(i+1)+(i===k?" · validation":" · entraînement");
+  });
+  document.querySelectorAll("#foldSeg .btn").forEach(x=>x.classList.toggle("active",+x.dataset.fold===k));
+  $("foldMsg").textContent=`Pli ${k+1} = validation (20 %) — les 4 autres plis forment l'entraînement (80 %). Répétez 5 fois et moyennez les scores.`;
+}
+document.querySelectorAll("#foldSeg .btn").forEach(b=>b.addEventListener("click",()=>setFold(+b.dataset.fold)));
+setFold(0);
+
+/* ============ 11. MNIST shift ============ */
+const baseDigit=["0111110","0100000","0100000","0111110","0000010","0000010","0111110"].map(r=>r.split("").map(Number));
+const shiftMsg={orig:"Image originale",gauche:"Décalé à GAUCHE — une colonne de zéros à droite",droite:"Décalé à DROITE — une colonne de zéros à gauche",haut:"Décalé vers le HAUT — une ligne de zéros en bas",bas:"Décalé vers le BAS — une ligne de zéros en haut"};
+function renderDigit(dir){
+  const out=baseDigit.map(r=>r.map(()=>0));
+  const dv={gauche:[0,-1],droite:[0,1],haut:[-1,0],bas:[1,0],orig:[0,0]}[dir];
+  for(let i=0;i<7;i++)for(let j=0;j<7;j++){
+    const ni=i+dv[0], nj=j+dv[1];
+    if(ni>=0&&ni<7&&nj>=0&&nj<7) out[ni][nj]=baseDigit[i][j];
+  }
+  $("digitGrid").innerHTML=out.flat().map(v=>`<div class="px${v?" on":""}"></div>`).join("");
+  $("shiftMsg").textContent=shiftMsg[dir];
+}
+document.querySelectorAll("#shiftSeg .btn").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#shiftSeg .btn").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); renderDigit(b.dataset.dir);
+}));
+renderDigit("orig");
+
+/* ============ 13. Flashcards ============ */
+document.querySelectorAll(".flashcard").forEach(c=>c.addEventListener("click",()=>c.classList.toggle("flipped")));
+
+/* ============ 14. Quiz ============ */
+const quiz=[
+  {q:"Un robot doit apprendre à marcher sur un terrain inconnu, sans exemples étiquetés. Quel type d'apprentissage ?",o:["Régression supervisée","Clustering non supervisé","Apprentissage par renforcement","Apprentissage en ligne"],a:2,why:"Pas d'étiquettes ni de jeu de données fixe : l'agent apprend à partir des récompenses — apprentissage par renforcement."},
+  {q:"Dans l'exercice 1 (MAE = 22, RMSE = 26,46), RMSE = MAE exigerait…",o:["Toutes les erreurs signées positives","Toutes les erreurs absolues égales","Aucune valeur extrême, en pratique","n = 5"],a:1,why:"Si chaque |e| est identique, |e| et e² donnent la même moyenne après la racine carrée."},
+  {q:"Catégorie 5 (p = 5 %), N = 1000. σ(p̂) ≈ ?",o:["0,00069","0,0069","0,069","0,69"],a:1,why:"√(0,05·0,95/1000) ≈ 0,0069, soit 0,69 point de pourcentage."},
+  {q:"Coefficient de Pearson r ≈ 0. Vous concluez…",o:["x et y sont indépendants","x et y sans rapport","Aucune relation linéaire — une relation non linéaire peut exister","y cause x"],a:2,why:"Pearson ne détecte que les tendances linéaires ; une forme en U donne r ≈ 0 malgré une relation forte."},
+  {q:"Où doit-on ajuster un StandardScaler ?",o:["Sur tout le jeu de données","Sur l'entraînement uniquement","Sur le jeu de test","Peu importe"],a:1,why:"L'ajuster sur toutes les données fait fuiter l'information du test dans l'entraînement — scores optimistes et invalides."},
+  {q:"Exercice 5 : TP=80, FP=20, FN=40, TN=860. Score F1 ≈ ?",o:["66,7 %","72,7 %","80,0 %","94,0 %"],a:1,why:"P=80 %, R=66,7 % → F1 = 2·0,8·0,667/(0,8+0,667) ≈ 72,7 %."},
+  {q:"Le classifieur toujours négatif obtient ici 88 % d'exactitude parce que…",o:["Il est vraiment bon","88 % des cas sont négatifs — rappel et F1 valent 0","L'exactitude est mal calculée","FP = 880"],a:1,why:"Le déséquilibre des classes rend l'exactitude trompeuse : il ne trouve jamais un positif (rappel nul)."},
+  {q:"Seuils A/B/C (exercice). Meilleur F1 ?",o:["A (bas)","B (moyen)","C (haut)","Ils sont égaux"],a:1,why:"B : P=87,5 %, R=70 % → F1=77,8 %, supérieur à A (72,0 %) et C (56,3 %)."},
+  {q:"26 lettres, stratégie one-vs-one. Nombre de classifieurs ?",o:["26","52","325","676"],a:2,why:"Chaque paire : C(26,2) = 26·25/2 = 325."},
+  {q:"Augmentation MNIST : les copies décalées doivent être créées…",o:["Avant le découpage train/test","Après le découpage, sur l'entraînement uniquement","Aussi sur le jeu de test","Cela ne change rien"],a:1,why:"Augmenter avant le découpage place des copies quasi identiques de chiffres du test dans l'entraînement → fuite et scores gonflés."}  ,
+  {q:"Cas 2 : 100 millions d'instances qui ne tiennent pas en mémoire. Quel algorithme ?",o:["SVD (LinearRegression)","Descente par lots","SGD / mini-lots en flux","Attendre plus de RAM"],a:2,why:"Impossible de charger les données : apprentissage par mini-lots avec partial_fit, sans stocker tout le jeu."},
+  {q:"PolynomialFeatures(degree=3, include_bias=False) avec n=2 produit…",o:["6 variables","9 variables : 2 + 3 + 4 par degré","10 variables","285 variables"],a:1,why:"Degré 1 : 2 termes ; degré 2 : 3 ; degré 3 : 4. Total 9 (10 avec le biais)."},
+  {q:"Modèle A : RMSE train 5,0, validation 5,2. Diagnostic ?",o:["Surajustement","Sous-ajustement (biais)","Modèle parfait","Il manque seulement des données"],a:1,why:"Erreur élevée et presque égale des deux côtés : modèle trop simple. Plus de données seules ne suffisent pas."},
+  {q:"p̂ = σ(−4 + x). Pour x = 6, p̂ vaut environ…",o:["0,119","0,500","0,881","0,982"],a:2,why:"t = −4 + 6 = 2, et σ(2) = 1/(1+e^−2) ≈ 0,881."},
+  {q:"Scores (2,0 ; 1,0 ; 0,1). Si la vraie classe est la classe 3, l'entropie croisée vaut…",o:["0,417 nats","1,900 nats","2,317 nats","11,213 nats"],a:2,why:"p3 ≈ 0,0986, donc L = −ln(0,0986) ≈ 2,317 nats."}
+];
+let qi=0, qScore=0, qAnswered=false;
+function startQuiz(){
+  qi=0; qScore=0;
+  $("quizEnd").style.display="none";
+  renderQ();
+}
+function renderQ(){
+  qAnswered=false;
+  const item=quiz[qi];
+  $("quizBar").style.width=(100*qi/quiz.length)+"%";
+  $("quizProg").textContent=`Question ${qi+1} / ${quiz.length} · Score : ${qScore}`;
+  $("quizQ").textContent=item.q;
+  $("quizWhy").style.display="none";
+  $("quizNext").style.display="none";
+  const box=$("quizOpts"); box.innerHTML="";
+  item.o.forEach((txt,i)=>{
+    const b=document.createElement("button");
+    b.className="opt"; b.textContent="ABCD"[i]+".  "+txt;
+    b.addEventListener("click",()=>{
+      if(qAnswered) return; qAnswered=true;
+      const btns=box.querySelectorAll(".opt");
+      btns.forEach((x,j)=>{ x.disabled=true; if(j===item.a)x.classList.add("correct"); });
+      if(i===item.a){ qScore++; } else { b.classList.add("wrong"); }
+      $("quizWhy").innerHTML=(i===item.a?"<b>O Exact.</b> ":"<b>X Pas tout à fait.</b> ")+item.why;
+      $("quizWhy").style.display="block";
+      $("quizNext").textContent = qi===quiz.length-1 ? "Voir mon score " : "Suivant →";
+      $("quizNext").style.display="inline-block";
+      $("quizProg").textContent=`Question ${qi+1} / ${quiz.length} · Score : ${qScore}`;
+    });
+    box.appendChild(b);
+  });
+}
+$("quizNext").addEventListener("click",()=>{
+  qi++;
+  if(qi>=quiz.length){
+    $("quizBar").style.width="100%";
+    $("quizQ").textContent="Quiz terminé !";
+    $("quizOpts").innerHTML=""; $("quizWhy").style.display="none"; $("quizNext").style.display="none";
+    $("quizProg").textContent=`Score final : ${qScore} / ${quiz.length}`;
+    $("quizScore").textContent=qScore+" / "+quiz.length;
+    $("quizMsg").textContent = qScore>=13 ? "Excellent — vous êtes prêt pour ces sujets ! 1000" : qScore>=11 ? "Solide ! Revoyez les sections manquées ci-dessus, puis réessayez." : qScore>=8 ? "Bonne base. Refaite les labos (métriques, seuils) en manipulant — on apprend mieux par l'erreur que par la lecture." : "Continuez : utilisez les cartes mémoire et les labos section par section, puis refaites le quiz.";
+    $("quizEnd").style.display="block";
+  } else renderQ();
+});
+startQuiz();
+</script>
+<script>
+
+/* ================= GAMIFICATION ================= */
+function gEl(id){ return document.getElementById(id); }
+const G_KEY = 'ml_revision_gamifiee_fr_v1';
+const G_LEVELS = [
+  {min:0,   title:'Débutant ML',   emoji:'0'},
+  {min:80,  title:'Explorateur',   emoji:'1'},
+  {min:150, title:'Analyste',      emoji:'10'},
+  {min:240, title:'Stratège',      emoji:'11'},
+  {min:340, title:'Champion ML',   emoji:'111'}
+];
+const G_BADGES = [
+  {id:'first',    icon:'O', name:'Premier pas'},
+  {id:'paradox',  icon:'O', name:'Anti-paradoxe'},
+  {id:'outlier',  icon:'O', name:'Chasseur d\'extrêmes'},
+  {id:'nonlinear',icon:'O', name:'Non-linéaire'},
+  {id:'threshold',icon:'O', name:'Maître des seuils'},
+  {id:'ovo26',    icon:'O', name:'Tournoi 325'},
+  {id:'augment',  icon:'O', name:'Augmenteur MNIST'},
+  {id:'fold',     icon:'O', name:'Validation croisée'},
+  {id:'titanic',  icon:'O', name:'Constructeur Titanic'},
+  {id:'flash4',   icon:'O', name:'Mémoire active'},
+  {id:'flash8',   icon:'O', name:'Mémoire totale'},
+  {id:'quiz',     icon:'O', name:'Quiz terminé'},
+  {id:'solver',   icon:'O', name:'Solveur choisi'},
+  {id:'poly',     icon:'O', name:'Polynômes comptés'},
+  {id:'softmax',  icon:'O', name:'Softmax maîtrisé'}
+];
+function gDefault(){ return {xp:0, done:{}, badges:{}, mnistDirs:{}, flash:{}}; }
+let gMemory = null;
+function gLoad(){
+  try{
+    const raw = localStorage.getItem(G_KEY);
+    if(raw){ const p = JSON.parse(raw); const d = gDefault();
+      d.xp = p.xp|0; d.done = p.done||{}; d.badges = p.badges||{};
+      d.mnistDirs = p.mnistDirs||{}; d.flash = p.flash||{}; return d; }
+  }catch(e){}
+  return gMemory || gDefault();
+}
+let gState = gLoad();
+function gSave(){
+  try{ localStorage.setItem(G_KEY, JSON.stringify(gState)); }
+  catch(e){ gTransferSafe(); }
+}
+function gTransferSafe(){ gMemory = gState; }
+let gToastTimer = null;
+function gToast(msg){
+  const t = gEl('gameToast'); if(!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(gToastTimer);
+  gToastTimer = setTimeout(()=>t.classList.remove('show'), 2700);
+}
+function gLevelInfo(xp){
+  let idx = 0;
+  for(let i=0;i<G_LEVELS.length;i++){ if(xp >= G_LEVELS[i].min) idx = i; }
+  return idx;
+}
+function gRender(){
+  const xp = gState.xp|0;
+  const idx = gLevelInfo(xp);
+  const cur = G_LEVELS[idx];
+  gEl('avatarEmoji').textContent = cur.emoji;
+  gEl('levelTitle').textContent = 'Niveau ' + (idx+1) + ' · ' + cur.title;
+  gEl('xpText').textContent = xp + ' XP';
+  const nxt = G_LEVELS[idx+1];
+  let pctv = 100;
+  if(nxt){ pctv = Math.max(0, Math.min(100, 100*(xp-cur.min)/(nxt.min-cur.min))); }
+  gEl('xpFill').style.width = pctv + '%';
+  gEl('nextLevelText').textContent = nxt
+    ? ('Plus que ' + (nxt.min - xp) + ' XP pour devenir ' + nxt.emoji + ' ' + nxt.title + ' (niveau ' + (idx+2) + ')')
+    : 'Niveau maximum atteint — tu es un vrai Champion ML !';
+  gEl('badgesShelf').innerHTML = G_BADGES.map(b=>{
+    const open = !!gState.badges[b.id];
+    return '<span class="badgechip' + (open?' open':'') + '" title="' + b.name + '">' + (open ? b.icon+' '+b.name : 'X '+b.name) + '</span>';
+  }).join('');
+}
+function gAwardBadge(id){
+  if(gState.badges[id]) return;
+  const b = G_BADGES.find(x=>x.id===id); if(!b) return;
+  gState.badges[id] = 1; gSave(); gRender();
+  gToast('O Badge débloqué : ' + b.icon + ' ' + b.name);
+}
+function gAddXP(amount, key, label){
+  if(gState.done[key]) return false;
+  gState.done[key] = 1;
+  gState.xp += amount;
+  if(gState.xp > 0) gState.badges.first = 1;
+  gSave(); gRender();
+  gToast('+' + amount + ' XP — ' + label);
+  return true;
+}
+/* --- mission boxes explaining concepts through game analogies --- */
+const G_MISSIONS = {
+  map:        ['0000 Mission — La carte du jeu', "Un projet ML est une partie complète : les données sont le terrain, l'entraînement = l'entraînement du héros, la validation = le match amical, et le test = la finale officielle (à jouer une seule fois !). Explore les sections pour gagner des XP."],
+  families:   ['0001 Mission — Choisis ton personnage', "Étiquettes connues ? → Supervisé (régression si la cible est un nombre, classification si c'est une catégorie). Pas d'étiquettes ? → Non supervisé. Récompenses et essais-erreurs ? → Renforcement. Comme choisir une classe de personnage selon les règles de la partie."],
+  metrics:    ['0010 Mission — Le tableau de score', "TP = but validé, FP = erreur d'arbitre en ta faveur… non : FP = fausse alerte sifflée à tort, FN = but encaissé passé inaperçu, TN = arrêt propre. Déplace les compteurs, puis essaie le classifieur toujours négatif pour déjouer le paradoxe des 88 %."],
+  errors:     ['0011 Mission — Vise juste', "MAE = pénalité moyenne et honnête. RMSE = pénalité qui s'emballe quand une flèche est très loin de la cible. Affiche les erreurs au carré et regarde l'outlier du secteur D4 exploser."],
+  sampling:   ['0100 Mission — La loupe statistique', "Un échantillon stratifié est ta mini-carte fidèle du monde. Quand N grandit, la loupe se précise… mais en √N : doubler N ne zoome pas deux fois plus fort."],
+  correlation:['0101 Mission — Chasseur de motifs', "Pearson ne voit que les lignes droites. Clique sur la forme en U : une relation très forte peut se cacher exactement là où r ≈ 0."],
+  prepro:     ['0110 Mission — Prépare ton équipement', "Imputer = réparer les trous, standardiser = mettre toutes les armes à la même échelle, one-hot = des étiquettes de couleur pour les catégories. Tout se prépare sur l'entraînement uniquement — jamais avec les données du test."],
+  threshold:  ['0111 Mission — Le curseur de difficulté', "Baisser le seuil = passer en mode attaque (rappel ↑, fausses alertes ↑). Le relever = mode défense (précision ↑, occasions manquées ↑). Choisis selon le prix de chaque erreur dans la vraie vie."],
+  ovo:        ['1000 Mission — Le format du tournoi', "OvR = un champion contre le reste (n matchs). OvO = un mini-duel pour chaque paire de classes (n(n−1)/2 matchs) : plus de matchs, mais chacun plus petit. Défi : pousse le curseur jusqu'à 26 classes."],
+  validation: ['1001 Mission — Cinq manches d\'entraînement', "Chaque pli est une manche d'essai avec des données jamais vues. Clique sur les 5 plis : à la fin, le modèle gagnant sera réentraîné sur 100 % des données."],
+  mnist:      ['1010 Mission — Entraîne ton avatar', "Décaler l'image, c'est le même héros dans une autre pose : l'IA apprend que la position exacte ne compte pas. Essaie les 4 directions pour maîtriser l'augmentation."],
+  titanic:    ['1011 Mission — La fabrique de survie', "Un pipeline est une machine : réparer les trous, encoder les catégories, comparer plusieurs moteurs (dummy, logistique, forêt aléatoire), garder le meilleur… puis prédire. Mission bonus : tes résultats 82,16 % en CV."],
+  flash:      ['1100 Mission — Cartes bonus', "Retourner une carte = tenter un défi de mémoire avant de voir la réponse. Dis-la à voix haute d'abord : c'est là que la vraie XP se gagne."],
+  quiz:       ['1101 Mission finale — Le boss', "15 questions, des réponses immédiates et des explications. Chaque bonne réponse vaut 10 XP dans la partie. À toi de jouer !"],
+  solvers:   ["1110 Mission — Choisis le moteur", "Petit plateau joue → solution directe SVD. Fleuve de données qui ne tient pas en mémoire → mini-lots en flux. Énorme tableau de 150 000 variables → gradient itératif, aucune inversion. Clique sur les 3 cas."],
+  poly:      ["1111 Mission — Compte les combinaisons", "Chaque degré ajoute une famille de monômes : en n variables, le degré k en compte C(n+k−1, k). Monte n et d, puis active le biais pour voir le +1."],
+  biasvar:   ["10000 Mission — Lis les courbes", "Deux suspects : le biais (toujours mauvais des deux côtés) et la variance (excellent acteur en entraînement, perdu en validation). Ouvre les courbes A et B."],
+  logistic:  ["10001 Mission — Franchis la frontière", "La sigmoïde transforme un score en probabilité entre 0 et 1. Le seuil 0,5 correspond exactement à t = 0 ; ici t = −4 + x, donc déplace x jusqu'à 4."],
+  softmax:   ["10010 Mission — Le podium des classes", "Les scores deviennent des parts de gâteau qui somment à 1. L'entropie croisée punit surtout la vraie classe quand sa part est petite. Essaie aussi la translation +10."]
+};
+Object.keys(G_MISSIONS).forEach(function(secId){
+  const sec = document.getElementById(secId); if(!sec) return;
+  const sub = sec.querySelector('.sec-sub');
+  const panel = sec.querySelector('.panel');
+  if(!sub && !panel) return;
+  const box = document.createElement('div');
+  box.className = 'mission';
+  box.innerHTML = '<b>' + G_MISSIONS[secId][0] + '</b><p>' + G_MISSIONS[secId][1] + '</p><div class="small">O Récompense : gagne des XP en manipulant le labo ci-dessous.</div>';
+  if(sub) sub.after(box); else panel.before(box);
+});
+/* --- XP triggers on the existing labs --- */
+function gOn(id, ev, fn){ const el = gEl(id); if(el) el.addEventListener(ev, fn); }
+['inTP','inFP','inFN','inTN'].forEach(function(id){
+  gOn(id, 'input', function(){ gAddXP(10, 'lab:metrics', 'Matrice de confusion manipulée'); });
+});
+gOn('btnBaseline', 'click', function(){
+  gAddXP(20, 'lab:baseline', 'Paradoxe de l\'exactitude découvert');
+  gAwardBadge('paradox');
+});
+document.querySelectorAll('#errSeg .btn').forEach(function(b){
+  b.addEventListener('click', function(){
+    if(b.dataset.mode === 'sq'){ gAddXP(10, 'lab:squared', 'Erreur extrême visualisée au carré'); gAwardBadge('outlier'); }
+  });
+});
+gOn('inN', 'input', function(){ gAddXP(10, 'lab:sampling', 'Échantillon manipulé'); });
+document.querySelectorAll('#corrSeg .btn').forEach(function(b){
+  b.addEventListener('click', function(){
+    if(b.dataset.set === 'curve'){ gAddXP(15, 'lab:curve', 'Relation non linéaire démasquée'); gAwardBadge('nonlinear'); }
+  });
+});
+gOn('inOH', 'input', function(){ gAddXP(10, 'lab:onehot', 'Encodage one-hot exploré'); });
+document.querySelectorAll('#thSeg .btn').forEach(function(b){
+  b.addEventListener('click', function(){
+    gAddXP(10, 'lab:threshold', 'Seuil manipulé');
+    if(b.dataset.th === 'C') gAwardBadge('threshold');
+  });
+});
+document.querySelectorAll('.scenario-btn').forEach(function(b){
+  b.addEventListener('click', function(){ gAddXP(10, 'lab:scenario', 'Scénario de coût choisi'); });
+});
+gOn('inOvo', 'input', function(e){
+  gAddXP(5, 'lab:ovo', 'Compteurs OvR/OvO manipulés');
+  if(parseInt(e.target.value,10) === 26){ gAddXP(15, 'lab:ovo26', '26 classes atteintes : 325 duels OvO'); gAwardBadge('ovo26'); }
+});
+document.querySelectorAll('#foldSeg .btn').forEach(function(b){
+  b.addEventListener('click', function(){ gAddXP(10, 'lab:fold', 'Pli de validation croisée exploré'); gAwardBadge('fold'); });
+});
+document.querySelectorAll('#shiftSeg .btn').forEach(function(b){
+  b.addEventListener('click', function(){
+    const dir = b.dataset.dir;
+    if(dir && dir !== 'orig'){
+      gState.mnistDirs[dir] = 1; gSave();
+      gAddXP(5, 'lab:mnist:first', 'Premier décalage MNIST');
+      const dirs = ['gauche','droite','haut','bas'];
+      if(dirs.every(function(d){ return gState.mnistDirs[d]; })){
+        gAddXP(25, 'lab:mnist:all', 'Les 4 directions essayées');
+        gAwardBadge('augment');
+      }
+    }
+  });
+});
+document.querySelectorAll('.flashcard').forEach(function(card, i){
+  card.addEventListener('click', function(){
+    if(gState.flash[i]) return;
+    gState.flash[i] = 1;
+    gAddXP(5, 'flash:' + i, 'Carte mémoire retournée');
+    const n = Object.keys(gState.flash).length;
+    if(n >= 4) gAwardBadge('flash4');
+    if(n >= 8){ gAwardBadge('flash8'); gAddXP(30, 'lab:flashall', 'Toutes les cartes retournées'); }
+    gSave();
+  });
+});
+/* section exploration */
+if('IntersectionObserver' in window){
+  const obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        const id = en.target.id;
+        gAddXP(5, 'sec:' + id, 'Section explorée');
+        if(id === 'titanic') gAwardBadge('titanic');
+        obs.unobserve(en.target);
+      }
+    });
+  }, {threshold: 0.15});
+  ['map','families','metrics','errors','sampling','correlation','prepro','threshold','ovo','validation','mnist','titanic','solvers','poly','biasvar','logistic','softmax','flash','quiz','formulas'].forEach(function(id){
+    const el = document.getElementById(id); if(el) obs.observe(el);
+  });
+}
+/* quiz XP (observed completion) */
+setInterval(function(){
+  const end = gEl('quizEnd');
+  if(end && end.style.display === 'block' && !gState.done['quizAward']){
+    const txt = (gEl('quizScore') || {}).textContent || '';
+    const score = parseInt(txt, 10) || 0;
+    gState.done['quizAward'] = 1;
+    gState.xp += score * 10;
+    gState.badges.quiz = 1;
+    gSave(); gRender();
+    gToast('O Quiz terminé : +' + (score*10) + ' XP (' + score + '/10)');
+  }
+}, 600);
+/* reset */
+gOn('resetGame', 'click', function(){
+  gState = gDefault();
+  try{ localStorage.removeItem(G_KEY); }catch(e){}
+  gMemory = null;
+  gSave(); gRender();
+  gToast('0 Partie réinitialisée — à toi de rejouer !');
+});
+gRender();
+
+</script>
+<script>
+
+/* ================= BONUS MODULE LABS ================= */
+function gXP(amount, key, label){ if(typeof gAddXP === 'function') gAddXP(amount, key, label); }
+function gBadge(id){ if(typeof gAwardBadge === 'function') gAwardBadge(id); }
+
+/* --- Bonus 1 : solvers --- */
+const solverData = {
+  1:{title:'Cas 1 — 500 instances × 10 variables',
+     verdict:'O SVD (LinearRegression) · X Descente par lots · X SGD / mini-lots',
+     why:'Solution directe exacte : petit jeu de données en mémoire, n >> p, aucun pas de gradient à régler.',
+     stats:'500 × 10 = 5 000 cases : le solveur SVD est instantané et exact.'},
+  2:{title:'Cas 2 — 100 millions d\'instances × 20 variables (hors mémoire)',
+     verdict:'X SVD (LinearRegression) · X Descente par lots · O SGD / mini-lots',
+     why:'Les données ne peuvent pas être chargées : on apprend par mini-lots en flux (partial_fit), en mettant à jour les poids à chaque lot.',
+     stats:'100 millions × 20 en float64 dense ≈ 16 Go pour la seule matrice — et un flux qui arrive au fil du temps.'},
+  3:{title:'Cas 3 — 200 000 instances × 150 000 variables',
+     verdict:'X SVD (LinearRegression) · O Descente par lots · X SGD / mini-lots',
+     why:'p = 150 000 rend X^T X (150 000 × 150 000) et l\'inversion/SVD impossibles ; la descente de gradient n\'utilise que des produits matrice × vecteur, sans inversion.',
+     stats:'X^T X ferait 180 Go ; l\'inversion coûterait de l\'ordre de p^3 opérations.'}
+};
+function setSolver(k){
+  const d = solverData[k]; if(!d) return;
+  document.getElementById('solverTitle').textContent = d.title;
+  document.getElementById('solverVerdict').textContent = d.verdict;
+  document.getElementById('solverWhy').textContent = d.why;
+  document.getElementById('solverStats').textContent = d.stats;
+  document.querySelectorAll('.solver-btn').forEach(function(b){
+    b.classList.toggle('active', b.dataset.case === String(k));
+  });
+  gXP(10, 'lab:solvers', 'Les 3 situations décidées');
+  if(String(k) === '3') gBadge('solver');
+}
+document.querySelectorAll('.solver-btn').forEach(function(b){
+  b.addEventListener('click', function(){ setSolver(b.dataset.case); });
+});
+setSolver('1');
+
+/* --- Bonus 2 : PolynomialFeatures --- */
+function gComb(n, k){
+  if(k < 0 || k > n) return 0;
+  k = Math.min(k, n - k);
+  let r = 1;
+  for(let i = 1; i <= k; i++) r = r * (n - k + i) / i;
+  return Math.round(r);
+}
+const SUP = {'1':'', '2':'²', '3':'³', '4':'⁴'};
+const SUBD = ['₀','₁','₂','₃','₄'];
+function monomials(n, d){
+  const out = [];
+  function rec(start, left, cur){
+    if(left === 0){
+      const cnt = new Array(n).fill(0);
+      cur.forEach(function(v){ cnt[v]++; });
+      let term = '';
+      cnt.forEach(function(c, i){ if(c > 0) term += 'x' + SUBD[i+1] + (SUP[String(c)] || ('^' + c)); });
+      out.push(term || '1');
+      return;
+    }
+    for(let v = start; v < n; v++){ cur.push(v); rec(v, left - 1, cur); cur.pop(); }
+  }
+  for(let k = 1; k <= d; k++) rec(0, k, []);
+  return out;
+}
+function updatePoly(){
+  const n = +document.getElementById('polyN').value;
+  const d = +document.getElementById('polyD').value;
+  const bias = document.getElementById('polyBias').checked;
+  document.getElementById('polyNV').textContent = n;
+  document.getElementById('polyDV').textContent = d;
+  const withB = gComb(n + d, d);
+  const count = bias ? withB : withB - 1;
+  document.getElementById('polyCount').textContent = count;
+  document.getElementById('polyWith').textContent = withB;
+  document.getElementById('polyWithout').textContent = withB - 1;
+  let maxK = 1;
+  const rows = [];
+  for(let k = (bias ? 0 : 1); k <= d; k++){
+    const c = gComb(n + k - 1, k) * (k === 0 ? 1 : 1);
+    const cc = (k === 0) ? 1 : gComb(n + k - 1, k);
+    rows.push([k, cc]); if(cc > maxK) maxK = cc;
+  }
+  document.getElementById('polyBars').innerHTML = rows.map(function(r){
+    const lab = r[0] === 0 ? 'Degré 0 (biais)' : 'Degré ' + r[0];
+    return '<div class="bar-row"><span>' + lab + '</span><div class="track"><div class="fill" style="background:var(--violet);width:' + Math.max(2, 100*r[1]/maxK) + '%"></div></div><span class="val">' + r[1] + '</span></div>';
+  }).join('');
+  const listEl = document.getElementById('polyList');
+  if(n <= 3){
+    listEl.textContent = (bias ? '1, ' : '') + monomials(n, d).join(', ') + '  →  ' + count + ' variables';
+  } else {
+    listEl.textContent = 'n = ' + n + ' : ' + count + ' termes — trop long à lister ici, comptez par degré (barres ci-dessus).';
+  }
+  gXP(10, 'lab:poly', 'Formules polynomiales manipulées');
+  gBadge('poly');
+}
+['polyN','polyD'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', updatePoly);
+});
+document.getElementById('polyBias').addEventListener('change', updatePoly);
+updatePoly();
+
+/* --- Bonus 3 : bias / variance --- */
+const bvData = {
+  A:{title:'Modèle A — O Sous-ajustement (biais élevé)',
+     diag:'Erreur élevée et presque égale en entraînement (5,0) et validation (5,2) : le modèle est trop simple pour capter la structure. Il généralise mal, mais partout de la même façon.',
+     sol:['Modèle plus expressif : features ou interactions supplémentaires','Moins de régularisation','Entraînement plus poussé (itérations, optimisation)','Plus de données : effet marginal seulement — le biais domine']},
+  B:{title:'Modèle B — O Surajustement (variance élevée)',
+     diag:'Excellent en entraînement (1,0) mais faible en validation (4,0) : le modèle a mémorisé le bruit au lieu d\'apprendre la structure.',
+     sol:['Plus de données d\'entraînement','Régularisation (Ridge : augmenter alpha)','Modèle plus simple ou degré polynomial plus faible','Sélection de features et validation croisée pour régler ces choix']}
+};
+function setBV(m){
+  const d = bvData[m]; if(!d) return;
+  document.getElementById('curveA').style.display = (m === 'A') ? '' : 'none';
+  document.getElementById('curveB').style.display = (m === 'B') ? '' : 'none';
+  document.getElementById('bvDiagTitle').textContent = d.title;
+  document.getElementById('bvDiag').textContent = d.diag;
+  document.getElementById('bvSol').innerHTML = d.sol.map(function(s){ return '<li>' + s + '</li>'; }).join('');
+  document.querySelectorAll('.bv-btn,#bvSeg .btn').forEach(function(b){
+    b.classList.toggle('active', b.dataset.model === m);
+  });
+  gXP(10, 'lab:biasvar', 'Diagnostic A/B posé');
+}
+document.querySelectorAll('#bvSeg .btn').forEach(function(b){
+  b.addEventListener('click', function(){ setBV(b.dataset.model); });
+});
+setBV('A');
+
+/* --- Bonus 4 : logistic sigmoid --- */
+function sigX(x){ return 70 + (x + 2) / 12 * 450; }
+function sigY(p){ return 270 - p * 240; }
+function buildSigmoid(){
+  let pts = [];
+  for(let x = -2; x <= 10.001; x += 0.25){
+    const p = 1 / (1 + Math.exp(-(-4 + x)));
+    pts.push(sigX(x).toFixed(1) + ',' + sigY(p).toFixed(1));
+  }
+  document.getElementById('sigPath').setAttribute('d', 'M' + pts.join(' L'));
+}
+function updateLogistic(){
+  const x = parseFloat(document.getElementById('logX').value);
+  const t = -4 + x;
+  const p = 1 / (1 + Math.exp(-t));
+  document.getElementById('logXV').textContent = frNum(x.toFixed(1));
+  document.getElementById('logT').textContent = frNum(t.toFixed(1)).replace('-', '−');
+  document.getElementById('logP').textContent = frNum(p.toFixed(3));
+  const cl = document.getElementById('logClass');
+  if(p > 0.5){ cl.textContent = 'O Classe +'; cl.style.color = 'var(--green)'; }
+  else if(p < 0.5){ cl.textContent = 'X Classe −'; cl.style.color = 'var(--red)'; }
+  else { cl.textContent = 'O/X Frontière'; cl.style.color = 'var(--amber)'; }
+  const dot = document.getElementById('sigDot');
+  dot.setAttribute('cx', sigX(x));
+  dot.setAttribute('cy', sigY(p));
+  gXP(10, 'lab:logistic', 'Frontière sigmoïde explorée');
+}
+document.getElementById('logX').addEventListener('input', updateLogistic);
+document.querySelectorAll('.log-preset').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.getElementById('logX').value = b.dataset.x;
+    updateLogistic();
+  });
+});
+buildSigmoid(); updateLogistic();
+
+/* --- Bonus 5 : softmax --- */
+let smTrue = 0, smShift = false;
+function updateSoftmax(){
+  const raw = [0,1,2].map(function(i){ return parseFloat(document.getElementById('sm' + (i+1)).value); });
+  for(let i = 0; i < 3; i++){
+    document.getElementById('sm' + (i+1) + 'V').textContent = frNum(raw[i].toFixed(1));
+  }
+  const s = raw.map(function(v){ return v + (smShift ? 10 : 0); });
+  const mx = Math.max.apply(null, s);
+  const ex = s.map(function(v){ return Math.exp(v - mx); });
+  const sum = ex.reduce(function(a, b){ return a + b; }, 0);
+  const probs = ex.map(function(v){ return v / sum; });
+  for(let i = 0; i < 3; i++){
+    document.getElementById('smBar' + i).style.width = (100 * probs[i]) + '%';
+    document.getElementById('smP' + i).textContent = frNum(probs[i].toFixed(3));
+  }
+  const pt = probs[smTrue];
+  document.getElementById('smPTrue').textContent = frNum(pt.toFixed(3));
+  document.getElementById('smCE').textContent = frNum((-Math.log(pt)).toFixed(3));
+  document.getElementById('smShiftMsg').textContent = smShift
+    ? ('Scores effectifs +10 : (' + s.map(function(v){ return frNum(v.toFixed(1)); }).join(' ; ') + ') — probabilités inchangées, le facteur e^10 se simplifie.')
+    : 'Ajouter la même constante à tous les scores ne change aucune probabilité : le facteur e^10 se simplifie entre numérateur et dénominateur.';
+  document.getElementById('smShiftBtn').textContent = 'Translation +10 : ' + (smShift ? 'ON' : 'OFF');
+  gXP(10, 'lab:softmax', 'Probabilités softmax manipulées');
+}
+[1,2,3].forEach(function(i){
+  document.getElementById('sm' + i).addEventListener('input', updateSoftmax);
+});
+document.querySelectorAll('#smTrueSeg .btn').forEach(function(b){
+  b.addEventListener('click', function(){
+    smTrue = +b.dataset.c;
+    document.querySelectorAll('#smTrueSeg .btn').forEach(function(x){
+      x.classList.toggle('active', x === b);
+    });
+    updateSoftmax();
+  });
+});
+document.getElementById('smShiftBtn').addEventListener('click', function(){
+  smShift = !smShift;
+  updateSoftmax();
+  if(smShift){ gXP(15, 'lab:softmaxshift', 'Invariance par translation vérifiée'); gBadge('softmax'); }
+});
+updateSoftmax();
+
+</script>
+</body>
+</html>
