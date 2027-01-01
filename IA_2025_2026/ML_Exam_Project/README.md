@@ -9,12 +9,12 @@
 [![pandas][pandas-shield]][pandas-url]
 [![Issues][issues-shield]][issues-url]
 
-<h1>🎮 Révise le Machine Learning en jouant</h1>
+<h1> Révise le Machine Learning en jouant</h1>
 
 <p>
   <strong>20 missions · 15 badges · 13 cartes mémoire · 15 questions de quiz</strong>
   <br />
-  Déplace les curseurs, gagne des XP et arrive à l'examen niveau <strong>🏆 Champion ML</strong>.
+  Déplace les curseurs, gagne des XP et arrive à l'examen niveau <strong> Champion ML</strong>.
   <br /><br />
   <a href="#demarrer"><strong>Commencer à jouer »</strong></a>
   <br /><br />
@@ -47,7 +47,7 @@
 </details>
 
 <a id="defis"></a>
-## ⚡ Défis éclair
+## Défis éclair
 
 Réponds de tête, puis clique pour vérifier. Si tu hésites sur une question, tu sais par quelle mission commencer.
 
@@ -82,7 +82,7 @@ Réponds de tête, puis clique pour vérifier. Si tu hésites sur une question, 
 <p align="right">(<a href="#readme-top">retour en haut</a>)</p>
 
 <a id="a-propos"></a>
-## 📖 À propos
+## À propos
 
 Ce pack rassemble tout pour préparer l'examen de Machine Learning :
 
@@ -97,7 +97,7 @@ Dans le labo ci-dessous, par exemple, tu changes les valeurs de la matrice de co
 <p align="right">(<a href="#readme-top">retour en haut</a>)</p>
 
 <a id="demarrer"></a>
-## 🚀 Démarrer en 2 minutes
+## Démarrer en 2 minutes
 
 Pour jouer, un navigateur suffit : rien à installer.
 
@@ -118,7 +118,7 @@ Ta progression est enregistrée dans ton navigateur. Pour repartir de zéro, cli
 <p align="right">(<a href="#readme-top">retour en haut</a>)</p>
 
 <a id="missions"></a>
-## 🗺️ Les missions
+## Les missions
 
 | # | Notion | Dans le jeu, c'est… |
 |:-:|---|---|
@@ -142,22 +142,22 @@ Ta progression est enregistrée dans ton navigateur. Pour repartir de zéro, cli
 <p align="right">(<a href="#readme-top">retour en haut</a>)</p>
 
 <a id="niveaux"></a>
-## 🏆 Niveaux
+## Niveaux
 
 | Niveau | Titre | XP |
 |:-:|---|--:|
-| 1 | 🌱 Débutant ML | 0 |
-| 2 | 🔭 Explorateur | 80 |
-| 3 | 🧪 Analyste | 150 |
-| 4 | 🎯 Stratège | 240 |
-| 5 | 🏆 Champion ML | 340 |
+| 1 | Débutant ML | 0 |
+| 2 | Explorateur | 80 |
+| 3 | Analyste | 150 |
+| 4 | Stratège | 240 |
+| 5 | Champion ML | 340 |
 
 Tu débloques les badges en chemin. **Anti-paradoxe**, **Chasseur d'extrêmes**, **Tournoi 325** : à toi de trouver comment.
 
 <p align="right">(<a href="#readme-top">retour en haut</a>)</p>
 
 <a id="plan"></a>
-## 🗓️ Plan de révision
+## Plan de révision
 
 **Session 1 : jouer (30 min)**
 - [ ] Manipuler tous les labos
@@ -175,7 +175,7 @@ Tu débloques les badges en chemin. **Anti-paradoxe**, **Chasseur d'extrêmes**,
 <p align="right">(<a href="#readme-top">retour en haut</a>)</p>
 
 <a id="corrections"></a>
-## 📚 Énoncés et corrections
+## Énoncés et corrections
 
 | Sujet | Énoncé | Correction | Code |
 |---|:-:|:-:|:-:|
@@ -190,7 +190,7 @@ Tu débloques les badges en chemin. **Anti-paradoxe**, **Chasseur d'extrêmes**,
 <p align="right">(<a href="#readme-top">retour en haut</a>)</p>
 
 <a id="code"></a>
-## 🐍 Lancer le code Python
+## Lancer le code Python
 
 Il te faut Python 3.12 ou plus récent. Depuis le dossier `ML_Exam_Project` :
 
@@ -228,7 +228,7 @@ python 03_Code_Python/corr_exercices_ml.py
 <p align="right">(<a href="#readme-top">retour en haut</a>)</p>
 
 <a id="contribuer"></a>
-## 🤝 Contribuer
+## Contribuer
 
 Tu as trouvé une erreur ou tu as une idée de question ? [Ouvre une issue](https://github.com/CMC-CaSa/data_science_labs/issues/new), ou propose ta correction :
 
@@ -241,7 +241,7 @@ Tu as trouvé une erreur ou tu as une idée de question ? [Ouvre une issue](http
 <p align="right">(<a href="#readme-top">retour en haut</a>)</p>
 
 <a id="remerciements"></a>
-## 🙏 Remerciements
+## Remerciements
 
 - [Best-README-Template](https://github.com/othneildrew/Best-README-Template), pour la structure de cette page
 - [Shields.io](https://shields.io), pour les badges
@@ -249,7 +249,7 @@ Tu as trouvé une erreur ou tu as une idée de question ? [Ouvre une issue](http
 
 <div align="center">
 
-**Bonne chance pour l'examen ! 🍀**
+**Bonne chance pour l'examen ! **
 
 (<a href="#readme-top">retour en haut</a>)
 
