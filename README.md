@@ -14,6 +14,16 @@ The 2025/2026 work is in [`IA_2025_2026/`](IA_2025_2026/). New work for 2026/202
 | [Subscription dashboard](IA_2025_2026/M104/IA_103/hamza_imad_yasser/) | Churn analysis with Streamlit |
 | [`IA_2025_2026/Supports_Stagiaires/`](IA_2025_2026/Supports_Stagiaires/) | Explanatory PDF cards and Python exercises (in French) |
 
+## About / À propos
+
+This repository holds course work in data science, statistics and deep learning by AI trainees at CMC Casablanca-Settat, Morocco. Course material is in French.
+
+**How trainees submit work:** they fork the repository, add their project in a folder of their own, and submit it through a pull request. The maintainer often opens that pull request from the trainee's fork.
+
+**Activity on 2 January 2027:** 20 GitHub accounts other than the maintainer's have forked this repository. Work from 18 accounts was merged in the previous 12 months. This is mainly course work, not independent outside use.
+
+**En français :** ce dépôt rassemble les travaux des stagiaires en IA de CMC Casablanca-Settat. Thème : data science, statistique et deep learning. Chaque stagiaire fait un fork, range son projet dans son dossier et le soumet par pull request ([mode d'emploi](https://github.com/CMC-CaSa#pour-les-stagiaires)). Au 2 janvier 2027, 20 comptes GitHub autres que celui du mainteneur ont forké le dépôt, et le travail de 18 comptes a été fusionné sur les 12 derniers mois.
+
 ## Related repositories
 
 - [big_data_engineering](https://github.com/CMC-CaSa/big_data_engineering): Hadoop, PySpark, Kafka and Flink
