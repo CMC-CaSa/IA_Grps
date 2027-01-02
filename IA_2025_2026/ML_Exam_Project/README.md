@@ -243,6 +243,7 @@ Tu as trouvé une erreur ou tu as une idée de question ? [Ouvre une issue](http
 <a id="remerciements"></a>
 ## Remerciements
 
+- Aurélien Géron, *Hands-On Machine Learning* (O'Reilly) : les deux devoirs et plusieurs questions de cours correspondent à des exercices de ce livre, qui reste protégé par le droit d'auteur. L'auteur publie ses [notebooks](https://github.com/ageron/handson-ml3) sous licence Apache 2.0
 - [Best-README-Template](https://github.com/othneildrew/Best-README-Template), pour la structure de cette page
 - [Shields.io](https://shields.io), pour les badges
 - [scikit-learn](https://scikit-learn.org/stable/user_guide.html), pour son guide, à lire après l'examen
