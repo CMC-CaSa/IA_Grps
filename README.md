@@ -10,7 +10,7 @@ The 2025/2026 work is in [`IA_2025_2026/`](IA_2025_2026/). New work for 2026/202
 |---|---|
 | [`IA_2025_2026/M104/`](IA_2025_2026/M104/) | Statistics and data analysis labs, and group projects |
 | [`IA_2025_2026/M108/`](IA_2025_2026/M108/) | Deep learning labs: neural networks, regularisation and CNNs |
-| [`IA_2025_2026/M108/DL_intel_AutoFormation/`](IA_2025_2026/M108/DL_intel_AutoFormation/) | Intel deep learning training material, included for self-study |
+| [`IA_2025_2026/M108/DL_intel_AutoFormation/`](IA_2025_2026/M108/DL_intel_AutoFormation/) | Intel deep learning training material: removed, because no licence allowed sharing it here |
 | [Subscription dashboard](IA_2025_2026/M104/IA_103/hamza_imad_yasser/) | Churn analysis with Streamlit |
 | [`IA_2025_2026/Supports_Stagiaires/`](IA_2025_2026/Supports_Stagiaires/) | Explanatory PDF cards and Python exercises (in French) |
 
